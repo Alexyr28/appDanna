@@ -1,24 +1,31 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
 import '../theme/app_theme.dart';
+import 'graffiti_accents.dart';
 
-/// Icon(s) + Pacifico title + optional subtitle chip, the pattern repeated
-/// inside every screen's header.
+/// Large section title: icon tile (with spray-paint dust behind it), a big
+/// title and an optional secondary subtitle. By default the title uses the
+/// graffiti marker face with a brush underline; pass `graffiti: false` or a
+/// custom [titleStyle] to opt out (Letter / Women's Day keep their script).
 class SectionTitle extends StatelessWidget {
   final String title;
   final IconData? leadingIcon;
+
+  /// Kept for API compatibility; the large-title layout shows one icon only.
   final IconData? trailingIcon;
   final Color iconColor;
   final TextStyle? titleStyle;
   final double titleFontSize;
+  final CrossAxisAlignment alignment;
+  final bool graffiti;
 
-  /// Subtitle rendered as a pill/chip (Home, Timeline, Playlists).
+  /// Short secondary line under the title (formerly rendered as a chip).
   final String? subtitleChip;
   final Color? chipBackground;
   final Color? chipTextColor;
   final TextStyle? subtitleChipStyle;
 
-  /// Subtitle rendered as plain text (Women's Day).
+  /// Subtitle rendered as plain text (Women's Day banner).
   final String? subtitleText;
   final Color? subtitleTextColor;
 
@@ -29,7 +36,9 @@ class SectionTitle extends StatelessWidget {
     this.trailingIcon,
     this.iconColor = AppColors.accentBlue,
     this.titleStyle,
-    this.titleFontSize = 28,
+    this.titleFontSize = 34,
+    this.alignment = CrossAxisAlignment.start,
+    this.graffiti = true,
     this.subtitleChip,
     this.chipBackground,
     this.chipTextColor,
@@ -40,71 +49,65 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final centered = alignment == CrossAxisAlignment.center;
+    final textAlign = centered ? TextAlign.center : TextAlign.start;
+    final useGraffiti = graffiti && titleStyle == null;
+    final narrow = MediaQuery.sizeOf(context).width < 380;
     final resolvedTitleStyle = titleStyle ??
-        AppTheme.headingFont.copyWith(
-          fontSize: titleFontSize,
-          color: AppColors.accentBlue,
-          fontWeight: FontWeight.bold,
-        );
+        (useGraffiti
+            ? AppTheme.graffitiFont.copyWith(fontSize: narrow ? 30 : 34)
+            : AppTheme.headingFont.copyWith(fontSize: titleFontSize));
+    final subtitle = subtitleChip ?? subtitleText;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: alignment,
       children: [
-        if (leadingIcon != null || trailingIcon != null)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (leadingIcon != null)
-                Icon(leadingIcon, color: iconColor, size: 28),
-              if (leadingIcon != null) const SizedBox(width: 12),
-              Flexible(
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  style: resolvedTitleStyle,
-                ),
-              ),
-              if (trailingIcon != null) const SizedBox(width: 12),
-              if (trailingIcon != null)
-                Icon(trailingIcon, color: iconColor, size: 28),
-            ],
-          )
-        else
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: resolvedTitleStyle,
-          ),
-        if (subtitleChip != null) ...[
-          const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              color: chipBackground ?? AppColors.lightBlue.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Text(
-              subtitleChip!,
-              style: subtitleChipStyle ??
-                  TextStyle(
-                    fontSize: 15,
-                    color: chipTextColor ?? AppColors.deepBlue,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.5,
+        if (leadingIcon != null) ...[
+          SizedBox(
+            width: 36,
+            height: 36,
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.center,
+              children: [
+                if (useGraffiti)
+                  const Positioned(
+                    left: -27,
+                    top: -27,
+                    child: SpraySplatter(size: 90),
                   ),
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Icon(leadingIcon, color: iconColor, size: 20),
+                ),
+              ],
             ),
           ),
+          const SizedBox(height: 14),
         ],
-        if (subtitleText != null) ...[
-          const SizedBox(height: 8),
+        Text(title, textAlign: textAlign, style: resolvedTitleStyle),
+        if (useGraffiti) ...[
+          const SizedBox(height: 2),
+          const BrushUnderline(width: 132),
+        ],
+        if (subtitle != null) ...[
+          const SizedBox(height: 6),
           Text(
-            subtitleText!,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16,
-              color: subtitleTextColor ?? Colors.white70,
-              letterSpacing: 0.5,
-            ),
+            subtitle,
+            textAlign: textAlign,
+            style: subtitleChipStyle ??
+                AppTheme.body.copyWith(
+                  fontSize: 17,
+                  color: subtitleTextColor ??
+                      chipTextColor ??
+                      AppColors.secondaryText,
+                ),
           ),
         ],
       ],
