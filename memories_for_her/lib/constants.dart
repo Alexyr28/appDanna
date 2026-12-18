@@ -243,6 +243,15 @@ P. D.: Cada vez que escuches alguna de estas canciones, sonríe. Porque así es 
   static const String letterLockButton = "Abrir";
   static const String letterLockError = "Esa no es… inténtalo otra vez 💙";
 
+  // Tus cartas: la carta 2 va cifrada (lib/letters/letter_two.dart); su
+  // clave no se guarda en ningún archivo.
+  static const String lettersTitle = "Tus cartas";
+  static const String lettersSubtitle = "Cada una tiene su propia llave";
+  static const String letterTwoTitle = "Perdón y gracias";
+  static const String letterTwoHint =
+      "Pista: tu nombre de artista y cómo te digo de cariño";
+  static const String lettersBack = "Tus cartas";
+
   // Navegación
   static const String navHome = "Inicio";
   static const String navTimeline = "Galería";
