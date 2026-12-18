@@ -24,9 +24,12 @@ Note: `test/widget_test.dart` is still the default Flutter counter-app template 
 
 ## Deployment
 
-- Hosting is Firebase Hosting, project `memoriesforher-7d411` (`.firebaserc`), serving the Flutter web build.
+The git repo root is the parent folder (`D:/Alexyr/appDanna`), not this Flutter project; CI workflows under the repo root use `working-directory: memories_for_her`.
+
+- **GitHub Pages (primary CI deploy):** `../.github/workflows/deploy-gh-pages.yml` runs on push to `main` and builds with Flutter 3.35.5 using `flutter build web --release --base-href "/<repo-name>/"`. `web/index.html` must keep `<base href="$FLUTTER_BASE_HREF" />` so that flag can replace it. Don't hardcode a base href there.
+- Firebase Hosting, project `memoriesforher-7d411` (`.firebaserc`), serving the Flutter web build.
 - `firebase.json` serves `build/web` as a single-page app (all routes rewrite to `/index.html`).
-- `.github/workflows/firebase-hosting-pull-request.yml` deploys a preview channel on PRs via `FirebaseExtended/action-hosting-deploy`. Note its build step (`run build`) is a placeholder from the Firebase CLI generator, not an actual Flutter build command — a real deploy needs `flutter build web` to run first.
+- `memories_for_her/.github/workflows/firebase-hosting-pull-request.yml` sits below the git root, so GitHub Actions never picks it up. It is effectively inert. It would deploy a preview channel on PRs via `FirebaseExtended/action-hosting-deploy`, and its build step (`run build`) is a placeholder from the Firebase CLI generator, not an actual Flutter build command — a real deploy needs `flutter build web` to run first.
 - Deploy manually with `firebase deploy` after `flutter build web` if needed.
 
 ## Architecture
