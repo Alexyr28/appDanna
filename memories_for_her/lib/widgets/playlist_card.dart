@@ -58,8 +58,8 @@ class _PlaylistCardState extends State<PlaylistCard> {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        AppColors.accentBlue.withValues(alpha: 0.18),
-                        AppColors.blush.withValues(alpha: 0.45),
+                        AppColors.iceBlue,
+                        AppColors.softBlue.withValues(alpha: 0.55),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(12),

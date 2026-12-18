@@ -24,7 +24,7 @@ class PlaylistsScreen extends StatelessWidget {
                   child: SectionTitle(
                     title: 'Canciones que me recuerdan a ti',
                     leadingIcon: Icons.music_note_rounded,
-                    iconColor: AppColors.rose,
+                    iconColor: AppColors.brightBlue,
                     subtitleChip: 'Recuerdame en ellas',
                   ),
                 )

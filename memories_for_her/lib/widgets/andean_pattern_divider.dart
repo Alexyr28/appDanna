@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 
 /// Subtle Andean-textile accent: a row of stepped diamonds (chakana-like)
-/// cycling through soft blue, rose and turquoise. Purely decorative.
+/// cycling through deep, accent and light blue (her favorite color). Purely decorative.
 class AndeanPatternDivider extends StatelessWidget {
   final double height;
   final double opacity;
@@ -26,7 +26,7 @@ class _AndeanPainter extends CustomPainter {
 
   _AndeanPainter({required this.opacity});
 
-  static const _colors = [AppColors.accentBlue, AppColors.rose, AppColors.turquoise];
+  static const _colors = [AppColors.deepBlue, AppColors.accentBlue, AppColors.lightBlue];
 
   @override
   void paint(Canvas canvas, Size size) {

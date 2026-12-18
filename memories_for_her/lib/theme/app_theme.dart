@@ -46,7 +46,7 @@ class AppTheme {
       brightness: Brightness.light,
     ).copyWith(
       primary: AppColors.accentBlue,
-      secondary: AppColors.rose,
+      secondary: AppColors.brightBlue,
       surface: AppColors.surface,
       onSurface: AppColors.darkText,
     );

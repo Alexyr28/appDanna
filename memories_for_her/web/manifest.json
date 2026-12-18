@@ -1,11 +1,11 @@
 {
     "name": "Para Danna",
     "short_name": "Danna",
-    "description": "Un regalo digital de despedida",
+    "description": "Un regalo para Danna",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#F0F4F8",
-    "theme_color": "#2E5B9C",
+    "background_color": "#F5F5F7",
+    "theme_color": "#2F64B5",
     "orientation": "portrait-primary",
     "icons": [
         {

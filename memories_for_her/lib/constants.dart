@@ -13,9 +13,10 @@ class AppColors {
   static const Color lightBlue = Color(0xFF7BA5D6); // Azul medio (decoraciones)
   static const Color deepBlue = Color(0xFF1B3A5F); // Azul profundo
   static const Color skyBlue = Color(0xFFADD8E6);
-  static const Color blush = Color(0xFFF4A6B8); // Rosa suave (cariño)
-  static const Color rose = Color(0xFFE86A8A); // Rosa corazones
-  static const Color turquoise = Color(0xFF3FB8AF); // Turquesa (patrón andino)
+  // Solo azul (su color favorito) + neutros iOS.
+  static const Color softBlue = Color(0xFF8DB8F2); // Azul suave (fondos, artwork)
+  static const Color brightBlue = Color(0xFF4A90E2); // Azul vivo (corazones, acentos)
+  static const Color iceBlue = Color(0xFFE6F0FB); // Azul hielo (fondos muy claros)
 }
 
 // TEXTOS PERSONALIZABLES

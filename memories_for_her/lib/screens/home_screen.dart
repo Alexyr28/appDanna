@@ -85,7 +85,7 @@ class _HeroCover extends StatelessWidget {
               Text(
                 AppTexts.homeEyebrow.toUpperCase(),
                 style: AppTheme.caption.copyWith(
-                  color: AppColors.rose,
+                  color: AppColors.brightBlue,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 1.6,
                   fontSize: 12,
@@ -104,7 +104,7 @@ class _HeroCover extends StatelessWidget {
                 AppTexts.welcomeSubtitle,
                 style: AppTheme.scriptFont.copyWith(
                   fontSize: narrow ? 32 : 36,
-                  color: AppColors.rose,
+                  color: AppColors.brightBlue,
                 ),
               ),
             ],
@@ -207,11 +207,11 @@ class _SectionLinks extends StatelessWidget {
   static const _links = [
     _SectionLink(1, Icons.photo_library_rounded, AppColors.accentBlue,
         AppTexts.navTimeline, AppTexts.homeMomentsSubtitle),
-    _SectionLink(2, Icons.music_note_rounded, AppColors.rose,
+    _SectionLink(2, Icons.music_note_rounded, AppColors.brightBlue,
         AppTexts.navPlaylists, AppTexts.homeMusicSubtitle),
-    _SectionLink(3, Icons.mail_rounded, AppColors.turquoise,
+    _SectionLink(3, Icons.mail_rounded, AppColors.deepBlue,
         AppTexts.navLetter, AppTexts.homeLetterSubtitle),
-    _SectionLink(4, Icons.local_florist_rounded, Color(0xFF6A4C93),
+    _SectionLink(4, Icons.local_florist_rounded, AppColors.lightBlue,
         AppTexts.navWomenDay, AppTexts.homeWomenDaySubtitle),
   ];
 

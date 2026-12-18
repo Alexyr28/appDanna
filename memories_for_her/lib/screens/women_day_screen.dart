@@ -138,7 +138,7 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                             children: List.generate(
                               24,
                               (i) => Text(
-                                '🌹',
+                                '💙',
                                 style: TextStyle(
                                   fontSize: 28.0 + (i % 4) * 12,
                                   height: 1.2,
@@ -161,7 +161,7 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                               fontWeight: FontWeight.bold,
                               shadows: [
                                 Shadow(
-                                  color: const Color(0xFF6A4C93),
+                                  color: AppColors.deepBlue,
                                   blurRadius: 8,
                                   offset: const Offset(0, 2),
                                 ),
@@ -187,15 +187,14 @@ class _WomenDayHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Paleta propia (morado/dorado), intencionalmente distinta del azul
-    const Color purple = Color(0xFF6A4C93);
-    const Color softPink = Color(0xFFF7CAD0);
-    const Color softGold = Color(0xFFF6D365);
-
     return DecorativeHeader(
       borderRadius: 24,
-      gradientColors: const [purple, Color(0xFFB088C9), softPink],
-      shadowColor: purple.withValues(alpha: 0.25),
+      gradientColors: const [
+        AppColors.deepBlue,
+        AppColors.accentBlue,
+        AppColors.lightBlue,
+      ],
+      shadowColor: AppColors.deepBlue.withValues(alpha: 0.25),
       child: Column(
         children: [
           Container(
@@ -224,7 +223,7 @@ class _WomenDayHeader extends StatelessWidget {
             width: 56,
             height: 2,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [softGold, Colors.white]),
+              gradient: const LinearGradient(colors: [AppColors.skyBlue, Colors.white]),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -285,11 +284,8 @@ class _WomenDayMessageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color purple = Color(0xFF6A4C93);
-    const Color softGold = Color(0xFFF6D365);
-
     return ContentCard(
-      shadowColor: purple,
+      shadowColor: AppColors.accentBlue,
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -298,9 +294,9 @@ class _WomenDayMessageCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(Icons.format_quote_rounded,
-                  color: purple.withValues(alpha: 0.35), size: 22),
+                  color: AppColors.accentBlue.withValues(alpha: 0.35), size: 22),
               const SizedBox(width: 6),
-              const Icon(Icons.star_rounded, color: softGold, size: 20),
+              const Icon(Icons.star_rounded, color: AppColors.lightBlue, size: 20),
             ],
           ),
           const SizedBox(height: 14),
@@ -315,7 +311,8 @@ class _WomenDayMessageCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(colors: [softGold, purple]),
+                gradient: const LinearGradient(
+                    colors: [AppColors.accentBlue, AppColors.deepBlue]),
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(

@@ -26,11 +26,11 @@ class LetterScreen extends StatelessWidget {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: AppColors.rose.withValues(alpha: 0.12),
+                  color: AppColors.brightBlue.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.mail_rounded,
-                    color: AppColors.rose, size: 24),
+                    color: AppColors.brightBlue, size: 24),
               )
                   .animate()
                   .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
@@ -86,7 +86,7 @@ class LetterScreen extends StatelessWidget {
                   ),
                   const SizedBox(width: 10),
                   const Icon(Icons.favorite_rounded,
-                      color: AppColors.rose, size: 20),
+                      color: AppColors.brightBlue, size: 20),
                 ],
               )
                   .animate(delay: AppMotion.staggerStep * 5)

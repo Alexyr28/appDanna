@@ -38,12 +38,12 @@ class TimelineTile extends StatelessWidget {
                   width: 11,
                   height: 11,
                   decoration: BoxDecoration(
-                    color: isLast ? AppColors.rose : AppColors.accentBlue,
+                    color: isLast ? AppColors.brightBlue : AppColors.accentBlue,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: (isLast ? AppColors.rose : AppColors.accentBlue)
+                        color: (isLast ? AppColors.brightBlue : AppColors.accentBlue)
                             .withValues(alpha: 0.35),
                         blurRadius: 6,
                       ),
@@ -60,8 +60,8 @@ class TimelineTile extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: isLast
                             ? [
-                                AppColors.rose.withValues(alpha: 0.4),
-                                AppColors.rose.withValues(alpha: 0),
+                                AppColors.brightBlue.withValues(alpha: 0.4),
+                                AppColors.brightBlue.withValues(alpha: 0),
                               ]
                             : [
                                 AppColors.accentBlue.withValues(alpha: 0.35),

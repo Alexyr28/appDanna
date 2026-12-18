@@ -11,7 +11,7 @@ class DecorativeAccentRow extends StatelessWidget {
     super.key,
     this.icon,
     this.lineWidth = 48,
-    this.color = AppColors.rose,
+    this.color = AppColors.brightBlue,
   });
 
   Widget _line() => Container(
@@ -41,7 +41,7 @@ class DecorativeAccentRow extends StatelessWidget {
 class HeartDivider extends StatelessWidget {
   final Color color;
 
-  const HeartDivider({super.key, this.color = AppColors.rose});
+  const HeartDivider({super.key, this.color = AppColors.brightBlue});
 
   @override
   Widget build(BuildContext context) {
