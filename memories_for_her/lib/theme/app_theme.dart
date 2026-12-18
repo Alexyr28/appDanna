@@ -31,6 +31,14 @@ class AppTheme {
         letterSpacing: 0.2,
       );
 
+  /// Hand-marker face for the letter written on the wall (readable at
+  /// length, unlike [graffitiFont]).
+  static TextStyle get handFont => GoogleFonts.caveat(
+        color: AppColors.deepBlue,
+        fontWeight: FontWeight.w500,
+        height: 1.35,
+      );
+
   /// Body copy style (17pt, iOS body size).
   static TextStyle get body => GoogleFonts.inter(
         fontSize: 17,

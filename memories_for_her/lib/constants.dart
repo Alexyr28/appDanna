@@ -234,6 +234,15 @@ P. D.: Cada vez que escuches alguna de estas canciones, sonríe. Porque así es 
 
   static const String letterSignature = "Con cariño, Alex";
 
+  // Candado de la carta (sentimental, no es seguridad real: la clave va en
+  // el código publicado). Se compara sin espacios ni mayúsculas.
+  static const String letterPassword = "urqu_2025";
+  static const String letterLockHint =
+      "Pista: tu nombre de artista y el año en que empezó todo";
+  static const String letterLockPlaceholder = "Contraseña";
+  static const String letterLockButton = "Abrir";
+  static const String letterLockError = "Esa no es… inténtalo otra vez 💙";
+
   // Navegación
   static const String navHome = "Inicio";
   static const String navTimeline = "Galería";
