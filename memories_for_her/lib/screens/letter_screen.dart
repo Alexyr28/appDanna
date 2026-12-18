@@ -10,6 +10,7 @@ import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/graffiti_accents.dart';
+import '../widgets/paste_up_photo.dart';
 import '../widgets/tag_signature.dart';
 import '../widgets/wall_background.dart';
 
@@ -302,9 +303,9 @@ class _EnvelopeState extends State<_Envelope> {
                     ),
                   ),
                 ),
-                const Positioned(top: -9, left: 14, child: _Tape(angle: -0.45)),
+                const Positioned(top: -9, left: 14, child: TapeStrip(angle: -0.45)),
                 const Positioned(
-                    top: -9, right: 14, child: _Tape(angle: 0.4)),
+                    top: -9, right: 14, child: TapeStrip(angle: 0.4)),
               ],
             ),
           ),
@@ -349,30 +350,6 @@ class _EnvelopePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_EnvelopePainter oldDelegate) => false;
-}
-
-class _Tape extends StatelessWidget {
-  final double angle;
-
-  const _Tape({required this.angle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Transform.rotate(
-      angle: angle,
-      child: Container(
-        width: 50,
-        height: 17,
-        decoration: BoxDecoration(
-          color: AppColors.iceBlue.withValues(alpha: 0.75),
-          border: Border.symmetric(
-            vertical: BorderSide(
-                color: Colors.white.withValues(alpha: 0.6), width: 1.5),
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 // ---------------------------------------------------------------------------

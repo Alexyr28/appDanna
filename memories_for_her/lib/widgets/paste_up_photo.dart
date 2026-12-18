@@ -82,12 +82,12 @@ class PasteUpPhoto extends StatelessWidget {
             ],
           ),
         ),
-        const Positioned(top: -9, left: 10, child: _Tape(angle: -0.5)),
+        const Positioned(top: -9, left: 10, child: TapeStrip(angle: -0.5)),
         Positioned(
           bottom: note == null ? -8 : null,
           top: note == null ? null : -9,
           right: 10,
-          child: const _Tape(angle: 0.45),
+          child: const TapeStrip(angle: 0.45),
         ),
       ],
     );
@@ -111,10 +111,11 @@ class PasteUpPhoto extends StatelessWidget {
   }
 }
 
-class _Tape extends StatelessWidget {
+/// A strip of translucent tape, for things pasted on the wall.
+class TapeStrip extends StatelessWidget {
   final double angle;
 
-  const _Tape({required this.angle});
+  const TapeStrip({super.key, required this.angle});
 
   @override
   Widget build(BuildContext context) {

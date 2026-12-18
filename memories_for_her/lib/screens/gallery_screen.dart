@@ -3,13 +3,12 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_theme.dart';
-import '../widgets/graffiti_accents.dart';
 import '../widgets/paste_up_photo.dart';
 import '../widgets/section_title.dart';
 import '../widgets/tag_signature.dart';
 import '../widgets/vault_chest.dart';
 import '../widgets/wall_background.dart';
+import '../widgets/wall_heading.dart';
 
 /// "Tu galería": her photos pasted up on a blue-grey street wall, in three
 /// parts: her art (dance), her other self, and the chest of memories.
@@ -74,7 +73,7 @@ class GalleryScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _WallHeading(title: AppTexts.vaultTitle),
+                      WallHeading(title: AppTexts.vaultTitle),
                       SizedBox(height: 18),
                       VaultChest(items: AppTexts.vaultItems),
                     ],
@@ -94,35 +93,6 @@ class GalleryScreen extends StatelessWidget {
 }
 
 /// Graffiti heading for a part of the wall: marker title + brush stroke.
-class _WallHeading extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-
-  const _WallHeading({required this.title, this.subtitle});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: AppTheme.graffitiFont.copyWith(fontSize: 26)),
-        const SizedBox(height: 2),
-        const BrushUnderline(width: 96, thickness: 6),
-        if (subtitle != null) ...[
-          const SizedBox(height: 6),
-          Text(
-            subtitle!,
-            style: AppTheme.body.copyWith(
-              fontSize: 15,
-              color: AppColors.secondaryText,
-            ),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
 /// One part of the wall: heading, a featured poster full width, then the
 /// rest in pairs (a lone last one is centered).
 class _WallSection extends StatelessWidget {
@@ -179,7 +149,7 @@ class _WallSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _WallHeading(title: title, subtitle: subtitle),
+          WallHeading(title: title, subtitle: subtitle),
           const SizedBox(height: 26),
           for (var r = 0; r < rows.length; r++)
             Padding(

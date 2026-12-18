@@ -179,9 +179,20 @@ class AppTexts {
   ];
 
   // Playlists
-  static const List<PlaylistItem> playlists = [
+  // Tus canciones (Música). Una sección sin canciones no se muestra.
+  static const String songsTitle = "Tus canciones";
+  static const String songsSubtitle =
+      "Mi refugio, para recordarte y bailar contigo";
+  static const String memorySongsTitle = "Recuerdos de ti";
+  static const String memorySongsSubtitle = "Canciones que me recuerdan a ti";
+  static const String danceSongsTitle = "Para bailar";
+  static const String danceSongsSubtitle =
+      "Las que me hubiera gustado bailar contigo";
+
+  /// Sección 1: canciones que me recuerdan a ti.
+  static const List<PlaylistItem> memorySongs = [
     PlaylistItem(
-      name: "Te encontre",
+      name: "Te encontré",
       description: "Me faltó bailar contigo este tema",
       spotifyUrl:
           "https://open.spotify.com/track/2kP6fOqdSQ5CYqVH5z5844?si=HZVLglyURmGjxirl5Vr8ag",
@@ -189,7 +200,7 @@ class AppTexts {
     ),
     PlaylistItem(
       name: "Solo Tú",
-      description: "El pensar que ya eras solo Tú",
+      description: "El pensar que ya eras solo tú",
       spotifyUrl:
           "https://open.spotify.com/track/0TlYqxRfNGgW0PPNim4551?si=u6OddfCoSRmDKFyY5Vrlkg",
       emoji: "🫵🏼",
@@ -203,12 +214,15 @@ class AppTexts {
     ),
     PlaylistItem(
       name: "Te juro que te amo",
-      description: "La que ultimamente ha sonado en mi cabeza",
+      description: "La que últimamente ha sonado en mi cabeza",
       spotifyUrl:
           "https://open.spotify.com/track/2nlxIdcKUF7SMswq2On86n?si=MceAWl5FSh6hibzb9g6cUQ",
-      emoji: "❤️",
+      emoji: "💙",
     ),
   ];
+
+  /// Sección 2: las que me hubiera gustado bailar contigo (por llegar).
+  static const List<PlaylistItem> danceSongs = [];
 
   // La Carta
   static const String letterTitle = "Una carta para ti";
