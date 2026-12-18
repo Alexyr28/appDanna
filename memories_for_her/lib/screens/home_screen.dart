@@ -112,7 +112,7 @@ class _HeroCover extends StatelessWidget {
         ),
         Semantics(
           image: true,
-          label: 'Foto de Danna',
+          label: 'Foto de Danna bailando',
           child: GestureDetector(
             onTap: () => FullScreenPhoto.open(context, AppTexts.homeHeroImage,
                 heroTag: heroTag),
@@ -139,6 +139,8 @@ class _HeroCover extends StatelessWidget {
                         child: Image.asset(
                           AppTexts.homeHeroImage,
                           fit: BoxFit.cover,
+                          // Recorte de la foto cuadrada: cara y brazo en alto.
+                          alignment: const Alignment(0.1, -0.2),
                         ),
                       ),
                       Positioned(

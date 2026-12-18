@@ -28,7 +28,7 @@ class AppTexts {
   static const String homeEyebrow = "Para ti, Danna";
   static const String welcomeTitle = "Danna";
   static const String welcomeSubtitle = "bailarina del sur";
-  static const String homeHeroImage = "assets/images/ene2026.jpeg";
+  static const String homeHeroImage = "assets/images/danna_portada.jpeg";
   static const String homeQuote = "Sopla viento y avívame";
   static const String welcomeMessage =
       "Este espacio es tuyo. Aquí guardé tus momentos, tu música y unas palabras "
