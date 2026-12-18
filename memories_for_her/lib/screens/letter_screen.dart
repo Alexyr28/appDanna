@@ -667,7 +667,7 @@ class _WallLetter extends StatelessWidget {
       if (i == 1 || i == 4) {
         children.add(const Padding(
           padding: EdgeInsets.only(bottom: 14),
-          child: Center(child: _SprayHeart()),
+          child: Center(child: SprayHeart()),
         ));
       }
     }
@@ -722,31 +722,6 @@ class _WallLetter extends StatelessWidget {
                   .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve),
             ],
             const TagSignature(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// A small blue heart sprayed on the wall, with dust around it.
-class _SprayHeart extends StatelessWidget {
-  const _SprayHeart();
-
-  @override
-  Widget build(BuildContext context) {
-    return const ExcludeSemantics(
-      child: SizedBox(
-        width: 60,
-        height: 44,
-        child: Stack(
-          clipBehavior: Clip.none,
-          alignment: Alignment.center,
-          children: [
-            Positioned(
-                left: -6, top: -14, child: SpraySplatter(size: 72, seed: 19)),
-            Icon(Icons.favorite_rounded,
-                color: AppColors.brightBlue, size: 24),
           ],
         ),
       ),

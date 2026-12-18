@@ -126,3 +126,29 @@ class _SprayPainter extends CustomPainter {
   @override
   bool shouldRepaint(_SprayPainter old) => old.seed != seed;
 }
+
+/// A small blue heart sprayed on the wall, with dust around it — a pause
+/// between paragraphs written on the wall.
+class SprayHeart extends StatelessWidget {
+  const SprayHeart({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const ExcludeSemantics(
+      child: SizedBox(
+        width: 60,
+        height: 44,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+                left: -6, top: -14, child: SpraySplatter(size: 72, seed: 19)),
+            Icon(Icons.favorite_rounded,
+                color: AppColors.brightBlue, size: 24),
+          ],
+        ),
+      ),
+    );
+  }
+}

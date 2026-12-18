@@ -1,249 +1,76 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
-import '../widgets/content_card.dart';
-import '../widgets/decorative_header.dart';
+import '../widgets/graffiti_accents.dart';
+import '../widgets/paste_up_photo.dart';
 import '../widgets/section_title.dart';
-import '../widgets/shimmer_image.dart';
 import '../widgets/tag_signature.dart';
+import '../widgets/wall_background.dart';
 
-class WomenDayScreen extends StatefulWidget {
+/// International Women's Day, underground style: her illustrations pasted
+/// up on the wall and the message written on it by hand.
+class WomenDayScreen extends StatelessWidget {
   const WomenDayScreen({super.key});
-
-  @override
-  State<WomenDayScreen> createState() => _WomenDayScreenState();
-}
-
-class _WomenDayScreenState extends State<WomenDayScreen>
-    with SingleTickerProviderStateMixin {
-  // Bespoke sequenced intro (rose burst + "Gracias" fade) — kept as a
-  // hand-rolled AnimationController since it drives a single shared
-  // timeline across multiple stages that flutter_animate's effect
-  // chaining doesn't express more simply than this already does.
-  late AnimationController _roseController;
-  late Animation<double> _roseScale;
-  late Animation<double> _roseOpacity;
-
-  @override
-  void initState() {
-    super.initState();
-    _roseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 2500),
-    );
-    _roseScale = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _roseController,
-        curve: const Interval(0.0, 0.4, curve: Curves.elasticOut),
-      ),
-    );
-    _roseOpacity = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _roseController,
-        curve: const Interval(0.0, 0.3, curve: Curves.easeOut),
-      ),
-    );
-    _roseController.forward();
-  }
-
-  @override
-  void dispose() {
-    _roseController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
+        const Positioned.fill(child: WallBackground()),
         SafeArea(
           bottom: false,
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isWide = constraints.maxWidth >= 900;
-
-              return SingleChildScrollView(
-                padding: const EdgeInsets.only(bottom: AppSpacing.navBarClearance),
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1100),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: AppSpacing.gutter(context)),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          const SizedBox(height: 28),
-                          const _WomenDayHeader(),
-                          const SizedBox(height: 24),
-                          if (isWide)
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
-                                Expanded(
-                                  flex: 3,
-                                  child: _WomenDayCollage(),
-                                ),
-                                SizedBox(width: 32),
-                                Expanded(
-                                  flex: 2,
-                                  child: _WomenDayMessageCard(),
-                                ),
-                              ],
-                            )
-                          else
-                            const Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                _WomenDayCollage(),
-                                SizedBox(height: 20),
-                                _WomenDayMessageCard(),
-                              ],
-                            ),
-                          const TagSignature(),
-                        ],
-                      ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+                top: 28, bottom: AppSpacing.navBarClearance),
+            child: PageColumn(
+              maxWidth: 600,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: SectionTitle(
+                      title: AppTexts.womenDayTitle,
+                      leadingIcon: Icons.local_florist_rounded,
+                      iconColor: AppColors.brightBlue,
+                      subtitleChip: AppTexts.womenDaySubtitle,
                     ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-        // Animación rosa + gracias al entrar
-        AnimatedBuilder(
-          animation: _roseController,
-          builder: (context, child) {
-            if (_roseController.value >= 0.95) return const SizedBox.shrink();
-            final opacity = _roseController.value < 0.7
-                ? _roseOpacity.value
-                : (1.0 - (_roseController.value - 0.7) / 0.25);
-            return IgnorePointer(
-              child: Container(
-                color: Colors.black.withValues(alpha: 0.3 * opacity),
-                child: Center(
-                  child: Opacity(
-                    opacity: opacity,
-                    child: ScaleTransition(
-                      scale: _roseScale,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 6,
-                            runSpacing: 6,
-                            children: List.generate(
-                              24,
-                              (i) => Text(
-                                '💙',
-                                style: TextStyle(
-                                  fontSize: 28.0 + (i % 4) * 12,
-                                  height: 1.2,
-                                  shadows: [
-                                    Shadow(
-                                      color: Colors.white.withValues(alpha: 0.5),
-                                      blurRadius: 12,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            'Gracias',
-                            style: AppTheme.scriptFont.copyWith(
-                              fontSize: 52,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              shadows: [
-                                Shadow(
-                                  color: AppColors.deepBlue,
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                  )
+                      .animate()
+                      .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
+                      .slideY(
+                          begin: 0.03,
+                          end: 0,
+                          duration: AppMotion.base,
+                          curve: AppMotion.curve),
+                  const SizedBox(height: 28),
+                  const _Collage(),
+                  const SizedBox(height: 44),
+                  const _WallMessage(),
+                  const SizedBox(height: 30),
+                  const Center(child: _HappyDaySticker()),
+                  const TagSignature(),
+                ],
               ),
-            );
-          },
+            ),
+          ),
         ),
       ],
     );
   }
 }
 
-class _WomenDayHeader extends StatelessWidget {
-  const _WomenDayHeader();
+/// Her illustrations as paste-ups: the first one featured, then in pairs.
+/// They keep their own (lilac) colors on purpose.
+class _Collage extends StatelessWidget {
+  const _Collage();
 
-  @override
-  Widget build(BuildContext context) {
-    return DecorativeHeader(
-      borderRadius: 24,
-      gradientColors: const [
-        AppColors.deepBlue,
-        AppColors.accentBlue,
-        AppColors.lightBlue,
-      ],
-      shadowColor: AppColors.deepBlue.withValues(alpha: 0.25),
-      child: Column(
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              shape: BoxShape.circle,
-            ),
-            child: const Icon(Icons.local_florist_rounded,
-                color: Colors.white, size: 22),
-          ),
-          const SizedBox(height: 14),
-          SectionTitle(
-            title: AppTexts.womenDayTitle,
-            alignment: CrossAxisAlignment.center,
-            titleStyle: AppTheme.scriptFont.copyWith(
-              fontSize: 44,
-              color: Colors.white,
-            ),
-            subtitleText: AppTexts.womenDaySubtitle,
-            subtitleTextColor: Colors.white.withValues(alpha: 0.85),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            width: 56,
-            height: 2,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [AppColors.skyBlue, Colors.white]),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-        ],
-      ),
-    )
-        .animate()
-        .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideY(begin: 0.03, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
-  }
-}
-
-/// Illustrations in a tidy grid: 2 columns on phones (first one spans the
-/// full width as a hero), 3 on wide layouts. Each opens full-screen.
-class _WomenDayCollage extends StatelessWidget {
-  const _WomenDayCollage();
-
-  static const List<String> _imagePaths = [
+  static const List<String> _images = [
     'assets/images/dannaAmor1.png',
     'assets/images/dannaAmor2.png',
     'assets/images/dannaAmor3.png',
@@ -251,87 +78,163 @@ class _WomenDayCollage extends StatelessWidget {
     'assets/images/dannaAmor5.png',
   ];
 
+  Widget _poster(int i) => PasteUpPhoto(
+        image: _images[i],
+        heroTag: 'mujer-$i',
+        rotation: PasteUpPhoto.tiltFor(i + 5),
+        seed: 40 + i,
+      );
+
   @override
   Widget build(BuildContext context) {
-    const gap = 10.0;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final w = constraints.maxWidth;
-        final half = (w - gap) / 2;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
+    final rows = <Widget>[
+      FractionallySizedBox(widthFactor: 0.9, child: _poster(0)),
+    ];
+    for (var i = 1; i < _images.length; i += 2) {
+      if (i + 1 < _images.length) {
+        rows.add(Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            for (var i = 0; i < _imagePaths.length; i++)
-              SizedBox(
-                width: i == 0 ? w : half,
-                child: ShimmerImage(
-                  imageUrl: _imagePaths[i],
-                  borderRadius: 18,
-                  aspectRatio: 1,
-                ),
-              )
-                  .animate(delay: AppMotion.staggerStep * i)
-                  .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
-                  .scaleXY(begin: 0.97, end: 1, duration: AppMotion.slow, curve: AppMotion.curve),
+            Expanded(child: _poster(i)),
+            const SizedBox(width: 18),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 22),
+                child: _poster(i + 1),
+              ),
+            ),
           ],
-        );
-      },
+        ));
+      } else {
+        rows.add(FractionallySizedBox(widthFactor: 0.62, child: _poster(i)));
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (var r = 0; r < rows.length; r++)
+          Padding(
+            padding: EdgeInsets.only(bottom: r == rows.length - 1 ? 0 : 30),
+            child: Center(child: rows[r]),
+          )
+              .animate(delay: AppMotion.staggerStep * (r + 1))
+              .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+              .scaleXY(
+                  begin: 1.03,
+                  end: 1,
+                  duration: AppMotion.slow,
+                  curve: AppMotion.curve),
+      ],
     );
   }
 }
 
-class _WomenDayMessageCard extends StatelessWidget {
-  const _WomenDayMessageCard();
+/// The message written by hand on the wall; the last line is highlighted
+/// with a brush stroke.
+class _WallMessage extends StatelessWidget {
+  const _WallMessage();
 
   @override
   Widget build(BuildContext context) {
-    return ContentCard(
-      shadowColor: AppColors.accentBlue,
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    final narrow = MediaQuery.sizeOf(context).width < 380;
+    final baseSize = narrow ? 20.0 : 22.0;
+    final hand = AppTheme.handFont.copyWith(fontSize: baseSize);
+    final paragraphs = AppTexts.womenDayMessage
+        .trim()
+        .split(RegExp(r'\n\s*\n'))
+        .map((p) => p.trim())
+        .where((p) => p.isNotEmpty)
+        .toList();
+
+    final children = <Widget>[];
+    for (var i = 0; i < paragraphs.length; i++) {
+      final isLast = i == paragraphs.length - 1;
+      final tilt = (i.isEven ? -0.6 : 0.6) * math.pi / 180;
+      Widget w = Text(
+        paragraphs[i],
+        style: isLast
+            ? hand.copyWith(fontSize: baseSize + 4, fontWeight: FontWeight.w700)
+            : hand,
+      );
+      if (isLast) {
+        w = Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [w, const BrushUnderline(width: 180, thickness: 6)],
+        );
+      }
+      children.add(
+        Padding(
+          padding: const EdgeInsets.only(bottom: 18),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Transform.rotate(angle: tilt, child: w),
+          ),
+        )
+            .animate(delay: AppMotion.staggerStep * math.min(i + 2, 8))
+            .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve),
+      );
+      if (i == 1) {
+        children.add(const Padding(
+          padding: EdgeInsets.only(bottom: 14),
+          child: Center(child: SprayHeart()),
+        ));
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    );
+  }
+}
+
+/// "Feliz Día de la Mujer" as a sprayed sticker taped to the wall.
+class _HappyDaySticker extends StatelessWidget {
+  const _HappyDaySticker();
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.rotate(
+      angle: -3 * math.pi / 180,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.format_quote_rounded,
-                  color: AppColors.accentBlue.withValues(alpha: 0.35), size: 22),
-              const SizedBox(width: 6),
-              const Icon(Icons.star_rounded, color: AppColors.lightBlue, size: 20),
-            ],
+          const Positioned(
+            left: -30,
+            top: -30,
+            child: SpraySplatter(size: 120, seed: 23),
           ),
-          const SizedBox(height: 14),
-          Text(
-            AppTexts.womenDayMessage.trim(),
-            textAlign: TextAlign.center,
-            style: AppTheme.body.copyWith(height: 1.65),
-          ),
-          const SizedBox(height: 22),
-          Align(
-            alignment: Alignment.center,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                    colors: [AppColors.accentBlue, AppColors.deepBlue]),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                'Feliz Día de la Mujer',
-                style: AppTheme.body.copyWith(
-                  fontSize: 15,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w600,
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            decoration: BoxDecoration(
+              color: AppColors.deepBlue,
+              borderRadius: BorderRadius.circular(6),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.deepBlue.withValues(alpha: 0.3),
+                  blurRadius: 12,
+                  offset: const Offset(0, 6),
                 ),
-              ),
+              ],
+            ),
+            child: Text(
+              'Feliz Día de la Mujer',
+              style: AppTheme.graffitiFont
+                  .copyWith(fontSize: 20, color: Colors.white),
             ),
           ),
+          const Positioned(top: -9, child: TapeStrip(angle: 0.08)),
         ],
       ),
     )
-        .animate(delay: AppMotion.staggerStep * 3)
-        .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideY(begin: 0.03, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
+        .animate(delay: AppMotion.staggerStep * 8)
+        .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+        .scaleXY(
+            begin: 0.9,
+            end: 1,
+            duration: AppMotion.slow,
+            curve: Curves.easeOutBack);
   }
 }
