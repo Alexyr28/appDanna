@@ -1,17 +1,28 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_theme.dart';
+import 'graffiti_accents.dart';
 
 class NavBarItemData {
   final IconData icon;
+  final IconData? selectedIcon;
   final String label;
 
-  const NavBarItemData({required this.icon, required this.label});
+  const NavBarItemData({
+    required this.icon,
+    required this.label,
+    this.selectedIcon,
+  });
 }
 
-/// The app's bottom navigation bar: animated selection pill per item plus
-/// a subtle scale-pop on the selected icon.
+/// Underground tab bar: a dark blue concrete strip with a brush stroke on
+/// top; the selected tab gets a spray-paint glow behind its icon and its
+/// name in marker. Meant for a Scaffold with `extendBody: true`.
 class AnimatedNavBar extends StatelessWidget {
   final List<NavBarItemData> items;
   final int currentIndex;
@@ -26,26 +37,20 @@ class AnimatedNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.cream,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.accentBlue.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, -5),
-          ),
-        ],
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFF22446E), AppColors.deepBlue],
+        ),
       ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-          // A fixed height gives FittedBox inside each _NavItem a bounded
-          // constraint to scale down against — without it, the unbounded
-          // cross-axis height lets the selection pill stretch to fill the
-          // whole available space instead of hugging its content.
+      child: CustomPaint(
+        painter: _ConcretePainter(),
+        child: SafeArea(
+          top: false,
           child: SizedBox(
-            height: 56,
+            height: 58,
             child: Row(
               children: [
                 for (var i = 0; i < items.length; i++)
@@ -53,7 +58,13 @@ class AnimatedNavBar extends StatelessWidget {
                     child: _NavItem(
                       data: items[i],
                       isSelected: currentIndex == i,
-                      onTap: () => onTap(i),
+                      seed: 50 + i,
+                      onTap: () {
+                        if (currentIndex != i) {
+                          HapticFeedback.selectionClick();
+                          onTap(i);
+                        }
+                      },
                     ),
                   ),
               ],
@@ -65,62 +76,154 @@ class AnimatedNavBar extends StatelessWidget {
   }
 }
 
+/// Grain and faint cracks of a concrete strip, plus a wavy brush stroke
+/// along the top edge. Fixed seed, so it never shimmers between frames.
+class _ConcretePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rnd = math.Random(58);
+    final count = (size.width * size.height / 90).clamp(200, 2500).toInt();
+    for (var i = 0; i < count; i++) {
+      final light = rnd.nextBool();
+      canvas.drawCircle(
+        Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height),
+        0.4 + rnd.nextDouble() * 0.8,
+        Paint()
+          ..color = (light ? Colors.white : Colors.black)
+              .withValues(alpha: 0.03 + rnd.nextDouble() * 0.05),
+      );
+    }
+
+    final crack = Paint()
+      ..color = Colors.black.withValues(alpha: 0.18)
+      ..strokeWidth = 0.8
+      ..style = PaintingStyle.stroke;
+    for (var k = 0; k < 2; k++) {
+      var p = Offset(size.width * (0.2 + 0.55 * k), size.height);
+      final path = Path()..moveTo(p.dx, p.dy);
+      for (var s = 0; s < 5; s++) {
+        p += Offset(rnd.nextDouble() * 14 - 7, -size.height / 7);
+        path.lineTo(p.dx, p.dy);
+      }
+      canvas.drawPath(path, crack);
+    }
+
+    // Brush stroke on the top edge.
+    final top = Path()..moveTo(0, 1.5);
+    for (double x = 0; x <= size.width; x += 12) {
+      top.lineTo(x, 1.5 + math.sin(x / 37) * 0.9);
+    }
+    canvas.drawPath(
+      top,
+      Paint()
+        ..color = AppColors.brightBlue
+        ..strokeWidth = 3
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ConcretePainter oldDelegate) => false;
+}
+
 class _NavItem extends StatelessWidget {
   final NavBarItemData data;
   final bool isSelected;
+  final int seed;
   final VoidCallback onTap;
 
   const _NavItem({
     required this.data,
     required this.isSelected,
+    required this.seed,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: AppMotion.fast,
-        curve: AppMotion.curve,
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected
-              ? AppColors.lightBlue.withOpacity(0.2)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        // FittedBox shrinks the icon+label smoothly on narrow phones instead
-        // of clipping/overflowing — no width breakpoint to get wrong.
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                data.icon,
-                color: isSelected
-                    ? AppColors.accentBlue
-                    : AppColors.darkText.withOpacity(0.5),
-                size: 24,
-              )
-                  .animate(target: isSelected ? 1 : 0)
-                  .scaleXY(end: 1.08, curve: AppMotion.curve, duration: AppMotion.fast),
-              const SizedBox(height: 4),
-              AnimatedDefaultTextStyle(
-                duration: AppMotion.fast,
-                curve: AppMotion.curve,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: isSelected
-                      ? AppColors.accentBlue
-                      : AppColors.darkText.withOpacity(0.5),
-                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                ),
-                child: Text(data.label, maxLines: 1, overflow: TextOverflow.ellipsis),
+    final idle = AppColors.iceBlue.withValues(alpha: 0.7);
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label: data.label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        // FittedBox shrinks icon+label on very narrow phones instead of
+        // overflowing — no width breakpoint to get wrong.
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    width: 34,
+                    height: 28,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      alignment: Alignment.center,
+                      children: [
+                        if (isSelected) ...[
+                          Container(
+                            width: 30,
+                            height: 30,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.brightBlue
+                                      .withValues(alpha: 0.85),
+                                  blurRadius: 14,
+                                  spreadRadius: 1,
+                                ),
+                              ],
+                            ),
+                          ).animate().fadeIn(duration: AppMotion.fast).scaleXY(
+                              begin: 0.5,
+                              end: 1,
+                              duration: AppMotion.base,
+                              curve: Curves.easeOutBack),
+                          Positioned(
+                            left: -11,
+                            top: -14,
+                            child: SpraySplatter(size: 56, seed: seed),
+                          ),
+                        ],
+                        Icon(
+                          isSelected
+                              ? (data.selectedIcon ?? data.icon)
+                              : data.icon,
+                          color: isSelected ? Colors.white : idle,
+                          size: 24,
+                        ).animate(target: isSelected ? 1 : 0).scaleXY(
+                              begin: 1,
+                              end: 1.1,
+                              curve: Curves.easeOutBack,
+                              duration: AppMotion.fast,
+                            ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    data.label,
+                    maxLines: 1,
+                    style: isSelected
+                        ? AppTheme.graffitiFont
+                            .copyWith(fontSize: 11, color: Colors.white)
+                        : AppTheme.caption.copyWith(
+                            fontSize: 10.5,
+                            color: idle,
+                            fontWeight: FontWeight.w500,
+                          ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

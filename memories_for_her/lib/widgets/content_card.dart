@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
+import '../theme/app_spacing.dart';
 
-/// Reusable white/colored rounded card + border + shadow wrapper used for
-/// message bodies, timeline tiles, playlist cards, etc.
+/// Reusable rounded card used for message bodies, timeline tiles, playlist
+/// rows, etc. iOS-style: white surface, no border by default, and a soft
+/// two-layer shadow instead of a heavy one.
 class ContentCard extends StatelessWidget {
   final Widget child;
   final Color background;
@@ -17,18 +19,19 @@ class ContentCard extends StatelessWidget {
   const ContentCard({
     super.key,
     required this.child,
-    this.background = Colors.white,
+    this.background = AppColors.surface,
     this.gradient,
     this.borderColor,
-    this.borderWidth = 1.5,
+    this.borderWidth = 1,
     this.shadowColor,
-    this.borderRadius = 25,
-    this.padding = const EdgeInsets.all(24),
+    this.borderRadius = AppSpacing.cardRadius,
+    this.padding = const EdgeInsets.all(20),
     this.margin,
   });
 
   @override
   Widget build(BuildContext context) {
+    final shadow = shadowColor ?? const Color(0xFF1D1D1F);
     return Container(
       margin: margin,
       padding: padding,
@@ -41,9 +44,14 @@ class ContentCard extends StatelessWidget {
             : null,
         boxShadow: [
           BoxShadow(
-            color: shadowColor ?? AppColors.accentBlue.withOpacity(0.08),
-            blurRadius: 15,
-            offset: const Offset(0, 5),
+            color: shadow.withValues(alpha: 0.04),
+            blurRadius: 2,
+            offset: const Offset(0, 1),
+          ),
+          BoxShadow(
+            color: shadow.withValues(alpha: 0.06),
+            blurRadius: 24,
+            offset: const Offset(0, 8),
           ),
         ],
       ),

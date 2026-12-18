@@ -3,7 +3,7 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/letter_screen.dart';
 import 'screens/playlists_screen.dart';
-import 'screens/timeline_screen.dart';
+import 'screens/gallery_screen.dart';
 import 'screens/women_day_screen.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Para que nunca olvides',
+      title: AppTexts.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       // Clamp the system font-scale so accessibility text sizing can't
@@ -50,25 +50,50 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    TimelineScreen(),
-    PlaylistsScreen(),
-    LetterScreen(),
-    WomenDayScreen(),
+  void _goTo(int index) => setState(() => _currentIndex = index);
+
+  late final List<Widget> _screens = [
+    HomeScreen(onNavigate: _goTo),
+    const GalleryScreen(),
+    const PlaylistsScreen(),
+    const LetterScreen(),
+    const WomenDayScreen(),
   ];
 
   static const List<NavBarItemData> _navItems = [
-    NavBarItemData(icon: Icons.home_outlined, label: AppTexts.navHome),
-    NavBarItemData(icon: Icons.timeline_outlined, label: AppTexts.navTimeline),
-    NavBarItemData(icon: Icons.music_note_outlined, label: AppTexts.navPlaylists),
-    NavBarItemData(icon: Icons.mail_outline, label: AppTexts.navLetter),
-    NavBarItemData(icon: Icons.celebration, label: AppTexts.navWomenDay),
+    NavBarItemData(
+      icon: Icons.favorite_border_rounded,
+      selectedIcon: Icons.favorite_rounded,
+      label: AppTexts.navHome,
+    ),
+    NavBarItemData(
+      icon: Icons.collections_outlined,
+      selectedIcon: Icons.collections_rounded,
+      label: AppTexts.navTimeline,
+    ),
+    NavBarItemData(
+      icon: Icons.music_note_outlined,
+      selectedIcon: Icons.music_note_rounded,
+      label: AppTexts.navPlaylists,
+    ),
+    NavBarItemData(
+      icon: Icons.mail_outline_rounded,
+      selectedIcon: Icons.mail_rounded,
+      label: AppTexts.navLetter,
+    ),
+    NavBarItemData(
+      icon: Icons.local_florist_outlined,
+      selectedIcon: Icons.local_florist_rounded,
+      label: AppTexts.navWomenDay,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Content scrolls under the translucent nav bar; each screen adds
+      // AppSpacing.navBarClearance at the bottom of its scroll view.
+      extendBody: true,
       body: AnimatedSwitcher(
         duration: AppMotion.base,
         switchInCurve: AppMotion.curve,
@@ -78,7 +103,7 @@ class _MainScreenState extends State<MainScreen> {
             opacity: animation,
             child: SlideTransition(
               position: Tween<Offset>(
-                begin: const Offset(0, 0.02),
+                begin: const Offset(0, 0.015),
                 end: Offset.zero,
               ).animate(animation),
               child: child,
@@ -93,7 +118,7 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: AnimatedNavBar(
         items: _navItems,
         currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
+        onTap: _goTo,
       ),
     );
   }
