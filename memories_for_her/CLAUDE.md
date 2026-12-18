@@ -62,8 +62,8 @@ lib/
     wall_background.dart     # blue-grey concrete wall painter (gallery backdrop)
     paste_up_photo.dart      # photo pasted up like a street poster: tilt, tape, spray outline + drips
     vault_chest.dart         # "El baúl": drawn chest whose lid swings open to reveal the memories
-    cassette_tape.dart       # song as a cassette taped to the wall (reels spin, opens Spotify)
-    song_list_reveal.dart    # "+N canciones" button that unfolds a title-only song list
+    cassette_tape.dart       # Music section as a cassette taped to the wall (tap: reels spin, list unfolds)
+    song_list_reveal.dart    # SongSectionReveal: heading + cassette + unfolding title list (opens Spotify)
     wall_heading.dart        # WallHeading: marker section heading for the wall screens
 ```
 
@@ -76,7 +76,7 @@ Key patterns to follow when extending this app:
 - Screens are added as entries in `MainScreen._screens` in `main.dart` plus a matching `NavBarItemData` in `_navItems` and `AppTexts.nav*` label. `HomeScreen` gets `onNavigate` to switch tabs from its quick-link list — keep its tab indices in sync if you reorder screens.
 - The app title (`AppTexts.appTitle`) also lives in `web/index.html` (`<title>`, meta tags) and `web/manifest.json`; change all three together.
 - Photo assets live in `assets/images/` and must be declared under `flutter: assets:` in `pubspec.yaml` (already globbed as `assets/images/`) — adding new files to that folder doesn't require a pubspec change, but referencing them does (`Image.asset('assets/images/...')`).
-- Gallery content: `AppTexts.artPhotos` (her dancing) and `AppTexts.otherSelfPhotos` are `GalleryPhoto(image, caption)`; the chest's memories are chronological `TimelineItem`s in `AppTexts.vaultItems`. Captions must not name third parties or their @handles. New photos go straight into `assets/images/` (the pubspec glob isn't recursive), EXIF-transposed and downscaled to ~1600 px long side (camera originals are 2–3 MB); the SDC camera's EXIF clock is wrong (2013), so don't trust it for dates; songs are `SongLink(title, spotifyUrl)` — title only, no emoji or description — in two Music sections: `AppTexts.memorySongs` ("Recuerdos de ti") and `AppTexts.danceSongs` ("Para bailar"); a section shows its featured songs as cassettes plus an optional fold-out title list (e.g. `memorySongsMore`); a section with no songs is hidden. Opened via `url_launcher`.
+- Gallery content: `AppTexts.artPhotos` (her dancing) and `AppTexts.otherSelfPhotos` are `GalleryPhoto(image, caption)`; the chest's memories are chronological `TimelineItem`s in `AppTexts.vaultItems`. Captions must not name third parties or their @handles. New photos go straight into `assets/images/` (the pubspec glob isn't recursive), EXIF-transposed and downscaled to ~1600 px long side (camera originals are 2–3 MB); the SDC camera's EXIF clock is wrong (2013), so don't trust it for dates; songs are `SongLink(title, spotifyUrl)` — title only, no emoji or description — in two Music sections: `AppTexts.memorySongs` ("Recuerdos de ti") and `AppTexts.danceSongs` ("Para bailar"); each section is one cassette that unfolds its title list (both start closed); a section with no songs is hidden. Opened via `url_launcher`.
 - New headers/cards should reuse `DecorativeHeader`/`SectionTitle`/`ContentCard`/`DecorativeAccentRow` from `lib/widgets/` rather than hand-rolling another gradient `Container` — that duplication is exactly what those widgets were extracted to eliminate.
 - `ShimmerImage` provides the loading shimmer, keeps the photo's natural aspect ratio, and opens it full-screen on tap — reuse it for any new image display rather than a raw `Image.asset`.
 - The `Scaffold` uses `extendBody: true` under a translucent `AnimatedNavBar`, so every scrollable screen must end with `AppSpacing.navBarClearance` of bottom padding and wrap content in `PageColumn` (responsive gutters + centered max width).

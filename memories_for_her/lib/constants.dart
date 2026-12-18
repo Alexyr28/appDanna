@@ -199,10 +199,6 @@ class AppTexts {
         "https://open.spotify.com/track/4rh6NUKzdzOenErCBd9AJO"),
     SongLink("Te juro que te amo",
         "https://open.spotify.com/track/2nlxIdcKUF7SMswq2On86n"),
-  ];
-
-  /// Sección 1, el resto: solo títulos, en una lista que se despliega.
-  static const List<SongLink> memorySongsMore = [
     SongLink("Cariño",
         "https://open.spotify.com/track/4HSZVS72M5MXs9yFQX9irX"),
     SongLink("La Quiero a Morir / Si Algún Día la Ves",
@@ -242,11 +238,93 @@ class AppTexts {
     SongLink("Pobre Corazón",
         "https://open.spotify.com/track/1AX4aybSRyXHWrjg27wTFE"),
   ];
-  static const String songsMoreSuffix = "canciones que me recuerdan a ti";
-  static const String songsMoreClose = "Guardar la lista";
 
-  /// Sección 2: las que me hubiera gustado bailar contigo (por llegar).
-  static const List<SongLink> danceSongs = [];
+
+  /// Sección 2: las que me hubiera gustado bailar contigo .
+  static const List<SongLink> danceSongs = [
+    SongLink("Londres",
+        "https://open.spotify.com/track/7dE7xjWNrQ3A5nls46zaaU"),
+    SongLink("Prefiero Estar Lejos",
+        "https://open.spotify.com/track/0UzlohF4mviKdBKOhw1xko"),
+    SongLink("Serpiente",
+        "https://open.spotify.com/track/2OXYYCVlDZfiVtktj00ul5"),
+    SongLink("Imposible Olvidarte",
+        "https://open.spotify.com/track/28OYshVQTfw9ytKlXHjaqg"),
+    SongLink("Palomita Errante",
+        "https://open.spotify.com/track/767y8uKYBr2UjQeW96CiIE"),
+    SongLink("Entre Copa y Copa",
+        "https://open.spotify.com/track/2BEja2mJRrS3OCW1Rp9Tka"),
+    SongLink("Piel Chaqueña",
+        "https://open.spotify.com/track/2VMapaMx878olZLaLGXIX1"),
+    SongLink("Whiskisito",
+        "https://open.spotify.com/track/1KPNl3kmbmuxf2IIUQIXh5"),
+    SongLink("Huayayay",
+        "https://open.spotify.com/track/4x9hsKj0zujZl5fiDlD1py"),
+    SongLink("No Me Arrepiento de Este Amor",
+        "https://open.spotify.com/track/7GuBriHu6rqrrT7YgVIf0W"),
+    SongLink("Bachata en Fukuoka",
+        "https://open.spotify.com/track/6IfMD01z39P15HKezjdaMP"),
+    SongLink("Todavía Me Amas",
+        "https://open.spotify.com/track/6eB5YDhEiJ2vsNajJP3732"),
+    SongLink("Agua de Veneno",
+        "https://open.spotify.com/track/1unPJgeNVXyX4jSwjJxVAT"),
+    SongLink("Agonía de Amor",
+        "https://open.spotify.com/track/4aG0T7ZLlWtyYifgT7fX12"),
+    SongLink("Tú Eres Ajena",
+        "https://open.spotify.com/track/1jD48pmiHMSVHHPzKLi4P3"),
+    SongLink("Me Voy, Me Voy",
+        "https://open.spotify.com/track/5qEJmbTeSALwKUG0cRUAs6"),
+    SongLink("Sobredosis",
+        "https://open.spotify.com/track/1WbXIpiGBJkCiv3hn40iPB"),
+    SongLink("Remember (Summerlove)",
+        "https://open.spotify.com/track/3ACgsBiyVD6FY4wvsxvK0B"),
+    SongLink("Cuando Florezca el Amor",
+        "https://open.spotify.com/track/4eAmRG2h8QPbsfq7zSJwTA"),
+    SongLink("Amigos Traigan Cerveza",
+        "https://open.spotify.com/track/2DzlQtmnbIvf1QjDmSQjPK"),
+    SongLink("Mi Negrito",
+        "https://open.spotify.com/track/0BbipFaxJdRwU5SbpmNCks"),
+    SongLink("Paloma Ajena",
+        "https://open.spotify.com/track/6fmNR7TBXYGCXC27TkH3Ae"),
+    SongLink("Amor Prestado",
+        "https://open.spotify.com/track/5WZvvVPYSElBxnthKTFxP1"),
+    SongLink("Culpables",
+        "https://open.spotify.com/track/2qP57GBFvveLpOLNWXHHm0"),
+    SongLink("Sabor a Miel",
+        "https://open.spotify.com/track/3zJvW4f8WBZjNbuQCYmWhI"),
+    SongLink("Anoche Hablamos del Amor",
+        "https://open.spotify.com/track/7poVeOAL68RQqVyaZ6S9ow"),
+    SongLink("Un Poquito Más de Ti",
+        "https://open.spotify.com/track/5iSJ5uUo5DomcgjQsGnvtg"),
+    SongLink("Lágrimas de Hombre",
+        "https://open.spotify.com/track/61ZXztzlKx595372t3YWoK"),
+    SongLink("Era Mentira",
+        "https://open.spotify.com/track/5HsglGvMFQvP0wEupHBRV3"),
+    SongLink("Vuelve a Mi Lado",
+        "https://open.spotify.com/track/1M6mgY16857UtGzKuFrkie"),
+    SongLink("Muchachita",
+        "https://open.spotify.com/track/2s6BSvIB1zrL70Kqpo02uD"),
+    SongLink("Pégame Tu Vicio",
+        "https://open.spotify.com/track/0FcgB8l69nXBOmvhvEXm8o"),
+    SongLink("Lejos de Ti",
+        "https://open.spotify.com/track/0p1Tg14xmC1MgxncLFkt6d"),
+    SongLink("Paloma del Alma Mía",
+        "https://open.spotify.com/track/0GdMKdgA1CO8A0fvwkd2wY"),
+    SongLink("Amor Prohibido",
+        "https://open.spotify.com/track/7Gd5pDNf4R4JTtUsdyeGXY"),
+    SongLink("Isla para Dos",
+        "https://open.spotify.com/track/1VkjtWvtUWe5GCcGuPBzUQ"),
+    SongLink("Vida",
+        "https://open.spotify.com/track/4QOwCxFvmrzS716gApRQNM"),
+    SongLink("Desesperado",
+        "https://open.spotify.com/track/746zQ02iGWmRthUxmIWSir"),
+    SongLink("Pasito Tun Tun",
+        "https://open.spotify.com/track/2YfgPq41bE6mJt4UbuxuqK"),
+  ];
+  static const String songsCountSuffix = "canciones";
+  static const String songsTapToOpen = "Toca para abrir";
+  static const String songsTapToClose = "Toca para guardar";
+  static const String songsClose = "Guardar la lista";
 
   // La Carta
   static const String letterTitle = "Una carta para ti";

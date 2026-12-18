@@ -3,20 +3,29 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import 'paste_up_photo.dart';
 
-/// A song as a blue cassette taped to the wall: its title hand-written on
-/// the label, two reels that spin when touched, and a play button. Opens
-/// the track in Spotify.
+/// A music section as a blue cassette taped to the wall: its title
+/// hand-written on the label, two reels that spin when touched, a caption
+/// on the lip and a chevron that turns when the section is [open].
 class CassetteTape extends StatefulWidget {
-  final SongLink song;
+  final String title;
+  final String caption;
+  final bool open;
+  final VoidCallback onTap;
   final int index;
 
-  const CassetteTape({super.key, required this.song, required this.index});
+  const CassetteTape({
+    super.key,
+    required this.title,
+    required this.caption,
+    required this.open,
+    required this.onTap,
+    required this.index,
+  });
 
   @override
   State<CassetteTape> createState() => _CassetteTapeState();
@@ -36,28 +45,26 @@ class _CassetteTapeState extends State<CassetteTape>
     super.dispose();
   }
 
-  Future<void> _play() async {
+  void _tap() {
     HapticFeedback.lightImpact();
     if (!MediaQuery.disableAnimationsOf(context)) {
       _reels.forward(from: 0);
     }
-    final uri = Uri.parse(widget.song.spotifyUrl);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+    widget.onTap();
   }
 
   @override
   Widget build(BuildContext context) {
-    final song = widget.song;
     return Semantics(
       button: true,
-      label: '${song.title}. Abrir en Spotify',
+      expanded: widget.open,
+      label: '${widget.title}. ${widget.caption}',
+      excludeSemantics: true,
       child: GestureDetector(
         onTapDown: (_) => setState(() => _pressed = true),
         onTapUp: (_) => setState(() => _pressed = false),
         onTapCancel: () => setState(() => _pressed = false),
-        onTap: _play,
+        onTap: _tap,
         child: AnimatedScale(
           scale: _pressed ? 0.97 : 1,
           duration: AppMotion.fast,
@@ -67,7 +74,12 @@ class _CassetteTapeState extends State<CassetteTape>
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                _Shell(song: song, reels: _reels),
+                _Shell(
+                  title: widget.title,
+                  caption: widget.caption,
+                  open: widget.open,
+                  reels: _reels,
+                ),
                 const Positioned(
                     top: -8, left: 18, child: TapeStrip(angle: -0.5)),
                 const Positioned(
@@ -89,10 +101,17 @@ class _CassetteTapeState extends State<CassetteTape>
 }
 
 class _Shell extends StatelessWidget {
-  final SongLink song;
+  final String title;
+  final String caption;
+  final bool open;
   final Animation<double> reels;
 
-  const _Shell({required this.song, required this.reels});
+  const _Shell({
+    required this.title,
+    required this.caption,
+    required this.open,
+    required this.reels,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +161,7 @@ class _Shell extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        song.title,
+                        title,
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -180,6 +199,25 @@ class _Shell extends StatelessWidget {
                 ),
               ),
               Positioned(
+                left: w * 0.08,
+                right: w * 0.2,
+                bottom: h * 0.04,
+                height: h * 0.2,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    caption,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTheme.handFont.copyWith(
+                      fontSize: (h * 0.09).clamp(15.0, 19.0),
+                      color: AppColors.iceBlue,
+                      height: 1.05,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
                 right: w * 0.05,
                 bottom: h * 0.05,
                 child: Container(
@@ -196,8 +234,13 @@ class _Shell extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.play_arrow_rounded,
-                      color: Colors.white, size: 24),
+                  child: AnimatedRotation(
+                    turns: open ? 0.5 : 0,
+                    duration: AppMotion.base,
+                    curve: AppMotion.curve,
+                    child: const Icon(Icons.expand_more_rounded,
+                        color: Colors.white, size: 26),
+                  ),
                 ),
               ),
             ],

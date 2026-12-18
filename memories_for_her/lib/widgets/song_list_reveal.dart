@@ -7,29 +7,40 @@ import 'package:url_launcher/url_launcher.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
+import 'cassette_tape.dart';
 import 'paste_up_photo.dart';
+import 'wall_heading.dart';
 
-/// "+N canciones…" taped to the wall; tapping unfolds a paper list with
-/// just the song titles, each opening the track in Spotify.
-class SongListReveal extends StatefulWidget {
+/// One Music section: wall heading, a cassette to tap, and below it the
+/// paper list of song titles (each opens the track in Spotify). Starts
+/// closed.
+class SongSectionReveal extends StatefulWidget {
+  final String title;
+  final String subtitle;
   final List<SongLink> songs;
+  final int index;
 
-  const SongListReveal({super.key, required this.songs});
+  const SongSectionReveal({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.songs,
+    required this.index,
+  });
 
   @override
-  State<SongListReveal> createState() => _SongListRevealState();
+  State<SongSectionReveal> createState() => _SongSectionRevealState();
 }
 
-class _SongListRevealState extends State<SongListReveal> {
-  final _buttonKey = GlobalKey();
+class _SongSectionRevealState extends State<SongSectionReveal> {
+  final _cassetteKey = GlobalKey();
   bool _open = false;
 
   void _toggle() {
-    HapticFeedback.lightImpact();
     final closing = _open;
     setState(() => _open = !_open);
     if (closing) {
-      final ctx = _buttonKey.currentContext;
+      final ctx = _cassetteKey.currentContext;
       if (ctx != null) {
         Scrollable.ensureVisible(ctx,
             duration: AppMotion.slow,
@@ -42,14 +53,27 @@ class _SongListRevealState extends State<SongListReveal> {
   @override
   Widget build(BuildContext context) {
     final reduce = MediaQuery.disableAnimationsOf(context);
+    final caption = '${widget.songs.length} ${AppTexts.songsCountSuffix} · '
+        '${_open ? AppTexts.songsTapToClose : AppTexts.songsTapToOpen}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _OpenButton(
-          key: _buttonKey,
-          count: widget.songs.length,
-          open: _open,
-          onTap: _toggle,
+        WallHeading(title: widget.title, subtitle: widget.subtitle),
+        const SizedBox(height: 26),
+        Align(
+          alignment:
+              widget.index.isEven ? Alignment.centerLeft : Alignment.centerRight,
+          child: FractionallySizedBox(
+            widthFactor: 0.9,
+            child: CassetteTape(
+              key: _cassetteKey,
+              title: widget.title,
+              caption: caption,
+              open: _open,
+              onTap: _toggle,
+              index: widget.index,
+            ),
+          ),
         ),
         AnimatedSize(
           duration: reduce ? Duration.zero : AppMotion.slow,
@@ -57,92 +81,15 @@ class _SongListRevealState extends State<SongListReveal> {
           alignment: Alignment.topCenter,
           child: _open
               ? Padding(
-                  padding: const EdgeInsets.only(top: 26),
-                  child: _SongSheet(songs: widget.songs, onClose: _toggle),
+                  padding: const EdgeInsets.only(top: 30),
+                  child: _SongSheet(songs: widget.songs, onClose: () {
+                    HapticFeedback.lightImpact();
+                    _toggle();
+                  }),
                 )
               : const SizedBox(width: double.infinity),
         ),
       ],
-    );
-  }
-}
-
-class _OpenButton extends StatelessWidget {
-  final int count;
-  final bool open;
-  final VoidCallback onTap;
-
-  const _OpenButton({
-    super.key,
-    required this.count,
-    required this.open,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      expanded: open,
-      child: Transform.rotate(
-        angle: 1.2 * math.pi / 180,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Material(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              elevation: 0,
-              child: InkWell(
-                onTap: onTap,
-                borderRadius: BorderRadius.circular(16),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                        color: AppColors.brightBlue.withValues(alpha: 0.35),
-                        width: 1.5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.deepBlue.withValues(alpha: 0.12),
-                        blurRadius: 12,
-                        offset: const Offset(0, 5),
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.queue_music_rounded,
-                          color: AppColors.brightBlue, size: 26),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          '+$count ${AppTexts.songsMoreSuffix}',
-                          style: AppTheme.handFont.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              height: 1.15),
-                        ),
-                      ),
-                      AnimatedRotation(
-                        turns: open ? 0.5 : 0,
-                        duration: AppMotion.base,
-                        curve: AppMotion.curve,
-                        child: const Icon(Icons.expand_more_rounded,
-                            color: AppColors.accentBlue),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Positioned(
-                top: -8, left: 24, child: TapeStrip(angle: -0.35)),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -244,7 +191,7 @@ class _SongSheet extends StatelessWidget {
                     child: TextButton.icon(
                       onPressed: onClose,
                       icon: const Icon(Icons.expand_less_rounded),
-                      label: const Text(AppTexts.songsMoreClose),
+                      label: const Text(AppTexts.songsClose),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.accentBlue,
                         textStyle: AppTheme.body.copyWith(fontSize: 15),
