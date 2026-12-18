@@ -190,39 +190,63 @@ class AppTexts {
       "Las que me hubiera gustado bailar contigo";
 
   /// Sección 1: canciones que me recuerdan a ti.
-  static const List<PlaylistItem> memorySongs = [
-    PlaylistItem(
-      name: "Te encontré",
-      description: "Me faltó bailar contigo este tema",
-      spotifyUrl:
-          "https://open.spotify.com/track/2kP6fOqdSQ5CYqVH5z5844?si=HZVLglyURmGjxirl5Vr8ag",
-      emoji: "🔎",
-    ),
-    PlaylistItem(
-      name: "Solo Tú",
-      description: "El pensar que ya eras solo tú",
-      spotifyUrl:
-          "https://open.spotify.com/track/0TlYqxRfNGgW0PPNim4551?si=u6OddfCoSRmDKFyY5Vrlkg",
-      emoji: "🫵🏼",
-    ),
-    PlaylistItem(
-      name: "Todo me gusta de ti",
-      description: "Absolutamente todo",
-      spotifyUrl:
-          "https://open.spotify.com/track/4rh6NUKzdzOenErCBd9AJO?si=TOC4k51QRAu67eglQP0JGw",
-      emoji: "✨",
-    ),
-    PlaylistItem(
-      name: "Te juro que te amo",
-      description: "La que últimamente ha sonado en mi cabeza",
-      spotifyUrl:
-          "https://open.spotify.com/track/2nlxIdcKUF7SMswq2On86n?si=MceAWl5FSh6hibzb9g6cUQ",
-      emoji: "💙",
-    ),
+  static const List<SongLink> memorySongs = [
+    SongLink("Te encontré",
+        "https://open.spotify.com/track/2kP6fOqdSQ5CYqVH5z5844"),
+    SongLink("Solo Tú",
+        "https://open.spotify.com/track/0TlYqxRfNGgW0PPNim4551"),
+    SongLink("Todo me gusta de ti",
+        "https://open.spotify.com/track/4rh6NUKzdzOenErCBd9AJO"),
+    SongLink("Te juro que te amo",
+        "https://open.spotify.com/track/2nlxIdcKUF7SMswq2On86n"),
   ];
 
+  /// Sección 1, el resto: solo títulos, en una lista que se despliega.
+  static const List<SongLink> memorySongsMore = [
+    SongLink("Cariño",
+        "https://open.spotify.com/track/4HSZVS72M5MXs9yFQX9irX"),
+    SongLink("La Quiero a Morir / Si Algún Día la Ves",
+        "https://open.spotify.com/track/3Xho514CPihd2eGApZrRbM"),
+    SongLink("Centavito",
+        "https://open.spotify.com/track/68py7hjoxoGSE8HEoQIIwi"),
+    SongLink("You",
+        "https://open.spotify.com/track/1sQrCwV8vvtYLqa0KQlwE9"),
+    SongLink("Quiero una respuesta",
+        "https://open.spotify.com/track/2hZ9MYROG3O6NX1MFBWzkA"),
+    SongLink("Angel",
+        "https://open.spotify.com/track/6elBJYzQzUePvoM0AkDIhd"),
+    SongLink("Enséñame a Olvidar",
+        "https://open.spotify.com/track/79MlVxKj43tDISSISiVHJM"),
+    SongLink("Ladrón de Amor",
+        "https://open.spotify.com/track/5L3Asy1AKjjXH5ohwGmNf2"),
+    SongLink("Te Quiero Te Espero",
+        "https://open.spotify.com/track/5NjpgqGbyO4Y9k5s0tP7ql"),
+    SongLink("Borrachito Borrachón",
+        "https://open.spotify.com/track/33TDrBgqj4dPN6paINGVID"),
+    SongLink("Después de Ti",
+        "https://open.spotify.com/track/0GqJGNy4DJi0RVJOwLqunp"),
+    SongLink("El Malo",
+        "https://open.spotify.com/track/217bRMES4HVbPdUe8l8ECN"),
+    SongLink("Nostalgia",
+        "https://open.spotify.com/track/05Hw4qd0AadSb5P6wi4rF0"),
+    SongLink("Amor de Caporal",
+        "https://open.spotify.com/track/6YFIO32LT0H3mbcOZLtFgA"),
+    SongLink("El Perdedor",
+        "https://open.spotify.com/track/27ze5t5tIDPlVits0KRbxT"),
+    SongLink("Angelito",
+        "https://open.spotify.com/track/4s8r4lbbUXF3xFdEXWgTrs"),
+    SongLink("Fui a Jamaica",
+        "https://open.spotify.com/track/1bTGBPtXr3SrQRTlrYcx3w"),
+    SongLink("El Camaleón",
+        "https://open.spotify.com/track/4leWJzGl0i2ZHLoqTSKj10"),
+    SongLink("Pobre Corazón",
+        "https://open.spotify.com/track/1AX4aybSRyXHWrjg27wTFE"),
+  ];
+  static const String songsMoreSuffix = "canciones que me recuerdan a ti";
+  static const String songsMoreClose = "Guardar la lista";
+
   /// Sección 2: las que me hubiera gustado bailar contigo (por llegar).
-  static const List<PlaylistItem> danceSongs = [];
+  static const List<SongLink> danceSongs = [];
 
   // La Carta
   static const String letterTitle = "Una carta para ti";
@@ -311,16 +335,10 @@ class TimelineItem {
   });
 }
 
-class PlaylistItem {
-  final String name;
-  final String description;
+/// A song in Música: its title and Spotify track link.
+class SongLink {
+  final String title;
   final String spotifyUrl;
-  final String emoji;
 
-  const PlaylistItem({
-    required this.name,
-    required this.description,
-    required this.spotifyUrl,
-    required this.emoji,
-  });
+  const SongLink(this.title, this.spotifyUrl);
 }

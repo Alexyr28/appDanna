@@ -9,11 +9,11 @@ import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
 import 'paste_up_photo.dart';
 
-/// A song as a blue cassette taped to the wall: hand-written label, two
-/// reels that spin when touched, and a play button. Opens the track in
-/// Spotify.
+/// A song as a blue cassette taped to the wall: its title hand-written on
+/// the label, two reels that spin when touched, and a play button. Opens
+/// the track in Spotify.
 class CassetteTape extends StatefulWidget {
-  final PlaylistItem song;
+  final SongLink song;
   final int index;
 
   const CassetteTape({super.key, required this.song, required this.index});
@@ -52,7 +52,7 @@ class _CassetteTapeState extends State<CassetteTape>
     final song = widget.song;
     return Semantics(
       button: true,
-      label: '${song.name}. ${song.description}. Abrir en Spotify',
+      label: '${song.title}. Abrir en Spotify',
       child: GestureDetector(
         onTapDown: (_) => setState(() => _pressed = true),
         onTapUp: (_) => setState(() => _pressed = false),
@@ -89,7 +89,7 @@ class _CassetteTapeState extends State<CassetteTape>
 }
 
 class _Shell extends StatelessWidget {
-  final PlaylistItem song;
+  final SongLink song;
   final Animation<double> reels;
 
   const _Shell({required this.song, required this.reels});
@@ -141,24 +141,16 @@ class _Shell extends StatelessWidget {
                   padding: EdgeInsets.fromLTRB(10, h * 0.03, 10, 0),
                   child: Column(
                     children: [
-                      Row(
-                        children: [
-                          Text(song.emoji,
-                              style: TextStyle(fontSize: h * 0.1)),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              song.name,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTheme.handFont.copyWith(
-                                fontSize: (h * 0.13).clamp(18.0, 24.0),
-                                fontWeight: FontWeight.w700,
-                                height: 1.1,
-                              ),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        song.title,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTheme.handFont.copyWith(
+                          fontSize: (h * 0.16).clamp(22.0, 28.0),
+                          fontWeight: FontWeight.w700,
+                          height: 1.05,
+                        ),
                       ),
                       Container(
                         height: 2,
@@ -184,26 +176,6 @@ class _Shell extends StatelessWidget {
                       ),
                       SizedBox(height: h * 0.04),
                     ],
-                  ),
-                ),
-              ),
-              // Note under the label, like on the cassette's lip.
-              Positioned(
-                left: w * 0.08,
-                right: w * 0.2,
-                bottom: h * 0.04,
-                height: h * 0.2,
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    song.description,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTheme.handFont.copyWith(
-                      fontSize: (h * 0.085).clamp(14.0, 18.0),
-                      color: AppColors.iceBlue,
-                      height: 1.05,
-                    ),
                   ),
                 ),
               ),

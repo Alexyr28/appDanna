@@ -5,6 +5,7 @@ import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/cassette_tape.dart';
 import '../widgets/section_title.dart';
+import '../widgets/song_list_reveal.dart';
 import '../widgets/tag_signature.dart';
 import '../widgets/wall_background.dart';
 import '../widgets/wall_heading.dart';
@@ -12,9 +13,13 @@ import '../widgets/wall_heading.dart';
 class _SongSection {
   final String title;
   final String subtitle;
-  final List<PlaylistItem> songs;
+  final List<SongLink> songs;
 
-  const _SongSection(this.title, this.subtitle, this.songs);
+  /// The rest of the section, shown by title in a fold-out list.
+  final List<SongLink> more;
+
+  const _SongSection(this.title, this.subtitle, this.songs,
+      [this.more = const []]);
 }
 
 /// Her songs as cassettes taped to the wall, in sections. A section with
@@ -24,14 +29,16 @@ class PlaylistsScreen extends StatelessWidget {
 
   static const _sections = [
     _SongSection(AppTexts.memorySongsTitle, AppTexts.memorySongsSubtitle,
-        AppTexts.memorySongs),
+        AppTexts.memorySongs, AppTexts.memorySongsMore),
     _SongSection(AppTexts.danceSongsTitle, AppTexts.danceSongsSubtitle,
         AppTexts.danceSongs),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final sections = _sections.where((s) => s.songs.isNotEmpty).toList();
+    final sections = _sections
+        .where((s) => s.songs.isNotEmpty || s.more.isNotEmpty)
+        .toList();
     var order = 0;
 
     return Stack(
@@ -93,6 +100,12 @@ class PlaylistsScreen extends StatelessWidget {
                                   ),
                                 ),
                               ),
+                            ),
+                          if (section.more.isNotEmpty)
+                            Padding(
+                              padding:
+                                  const EdgeInsets.only(top: 6, bottom: 24),
+                              child: SongListReveal(songs: section.more),
                             ),
                         ],
                       ),
