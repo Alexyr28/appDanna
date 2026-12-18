@@ -8,6 +8,7 @@ import '../widgets/content_card.dart';
 import '../widgets/decorative_header.dart';
 import '../widgets/section_title.dart';
 import '../widgets/shimmer_image.dart';
+import '../widgets/tag_signature.dart';
 
 class WomenDayScreen extends StatefulWidget {
   const WomenDayScreen({super.key});
@@ -103,6 +104,7 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                                 _WomenDayMessageCard(),
                               ],
                             ),
+                          const TagSignature(),
                         ],
                       ),
                     ),

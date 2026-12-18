@@ -6,6 +6,7 @@ import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/content_card.dart';
 import '../widgets/decorative_accent_row.dart';
+import '../widgets/tag_signature.dart';
 
 class LetterScreen extends StatelessWidget {
   const LetterScreen({super.key});
@@ -91,6 +92,7 @@ class LetterScreen extends StatelessWidget {
               )
                   .animate(delay: AppMotion.staggerStep * 5)
                   .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve),
+              const TagSignature(),
             ],
           ),
         ),

@@ -5,6 +5,7 @@ import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../widgets/decorative_header.dart';
 import '../widgets/section_title.dart';
+import '../widgets/tag_signature.dart';
 import '../widgets/timeline_tile.dart';
 
 class TimelineScreen extends StatelessWidget {
@@ -48,6 +49,7 @@ class TimelineScreen extends StatelessWidget {
               childCount: AppTexts.timelineItems.length,
             ),
           ),
+          const SliverToBoxAdapter(child: TagSignature()),
           const SliverToBoxAdapter(
             child: SizedBox(height: AppSpacing.navBarClearance),
           ),

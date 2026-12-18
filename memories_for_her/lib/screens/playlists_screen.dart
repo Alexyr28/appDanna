@@ -6,6 +6,7 @@ import '../theme/app_spacing.dart';
 import '../widgets/decorative_header.dart';
 import '../widgets/playlist_card.dart';
 import '../widgets/section_title.dart';
+import '../widgets/tag_signature.dart';
 
 class PlaylistsScreen extends StatelessWidget {
   const PlaylistsScreen({super.key});
@@ -47,6 +48,7 @@ class PlaylistsScreen extends StatelessWidget {
               childCount: AppTexts.playlists.length,
             ),
           ),
+          const SliverToBoxAdapter(child: TagSignature()),
           const SliverToBoxAdapter(
             child: SizedBox(height: AppSpacing.navBarClearance),
           ),

@@ -55,6 +55,8 @@ lib/
     content_card.dart        # white card, soft two-layer shadow, no border by default
     shimmer_image.dart       # shimmer placeholder + tap-to-fullscreen photo (FullScreenPhoto.open)
     andean_pattern_divider.dart # CustomPainter row of chakana-style stepped diamonds (Andean accent)
+    graffiti_accents.dart    # BrushUnderline (marker stroke) + SpraySplatter (spray dust) painters
+    tag_signature.dart       # TagSignature: her graffiti tag as a small signature at the end of sections
     animated_nav_bar.dart    # AnimatedNavBar + NavBarItemData
     timeline_tile.dart       # timeline entry card (staggered entrance)
     playlist_card.dart       # playlist entry card (staggered entrance, opens Spotify)
@@ -75,3 +77,5 @@ Key patterns to follow when extending this app:
 - The `Scaffold` uses `extendBody: true` under a translucent `AnimatedNavBar`, so every scrollable screen must end with `AppSpacing.navBarClearance` of bottom padding and wrap content in `PageColumn` (responsive gutters + centered max width).
 - Colors: `brightBlue` is the warm accent (hearts, script text), `softBlue`/`iceBlue` are soft fills, `accentBlue`/`deepBlue`/`lightBlue` the core tones. The Women's Day intro bursts 💙, not roses. Use `.withValues(alpha:)`, not the deprecated `.withOpacity`.
 - In `flutter_animate` chains, don't name a widget field `animate` — it shadows the `.animate()` extension.
+- Graffiti touches (she loves graffiti) sit on top of the clean iOS base — keep them as accents, not a full graffiti theme: `AppTheme.graffitiFont` (Permanent Marker) is for section titles only (`SectionTitle` applies it with `BrushUnderline` + `SpraySplatter` unless given a custom `titleStyle` or `graffiti: false`); Letter and Women's Day keep the script face.
+- Her tag (reads "Urqu", her artist name — use that as its semantic label) is a blue `#1B3A5F` transparent PNG in **two places**: `assets/images/tag_urqu.png` (Flutter: Home title, `TagSignature`) and `web/tag_urqu.png` (the HTML loading screen in `web/index.html`, shown before Flutter assets exist). Regenerate both together if it changes.

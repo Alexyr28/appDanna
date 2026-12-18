@@ -24,6 +24,13 @@ class AppTheme {
         height: 1.1,
       );
 
+  /// Marker-style graffiti face — section titles only, never body text.
+  static TextStyle get graffitiFont => GoogleFonts.permanentMarker(
+        color: AppColors.deepBlue,
+        height: 1.15,
+        letterSpacing: 0.2,
+      );
+
   /// Body copy style (17pt, iOS body size).
   static TextStyle get body => GoogleFonts.inter(
         fontSize: 17,

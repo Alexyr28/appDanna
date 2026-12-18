@@ -7,7 +7,9 @@ import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/andean_pattern_divider.dart';
 import '../widgets/content_card.dart';
+import '../widgets/graffiti_accents.dart';
 import '../widgets/shimmer_image.dart';
+import '../widgets/tag_signature.dart';
 
 /// Portada para Danna: hero con su foto bailando, su frase, un mensaje y
 /// accesos rápidos a cada sección.
@@ -91,15 +93,16 @@ class _HeroCover extends StatelessWidget {
                   fontSize: 12,
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                AppTexts.welcomeTitle,
-                style: AppTheme.headingFont.copyWith(
-                  fontSize: narrow ? 52 : 60,
-                  letterSpacing: -2,
-                  height: 1.0,
+              const SizedBox(height: 10),
+              // Su tag de grafiti en lugar del nombre escrito
+              LayoutBuilder(
+                builder: (context, c) => Image.asset(
+                  TagSignature.asset,
+                  width: c.maxWidth * (narrow ? 0.7 : 0.62),
+                  semanticLabel: 'Urqu',
                 ),
               ),
+              const SizedBox(height: 4),
               Text(
                 AppTexts.welcomeSubtitle,
                 style: AppTheme.scriptFont.copyWith(
@@ -224,9 +227,16 @@ class _SectionLinks extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(left: 16, bottom: 8),
-          child: Text(
-            AppTexts.homeSectionsTitle.toUpperCase(),
-            style: AppTheme.caption.copyWith(letterSpacing: 0.8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                AppTexts.homeSectionsTitle.toUpperCase(),
+                style: AppTheme.caption.copyWith(letterSpacing: 0.8),
+              ),
+              const SizedBox(height: 2),
+              const BrushUnderline(width: 70, thickness: 4),
+            ],
           ),
         ),
         ContentCard(
