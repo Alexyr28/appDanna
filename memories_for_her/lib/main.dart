@@ -19,7 +19,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Para que nunca olvides',
+      title: AppTexts.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       // Clamp the system font-scale so accessibility text sizing can't
@@ -50,12 +50,14 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  final List<Widget> _screens = const [
-    HomeScreen(),
-    TimelineScreen(),
-    PlaylistsScreen(),
-    LetterScreen(),
-    WomenDayScreen(),
+  void _goTo(int index) => setState(() => _currentIndex = index);
+
+  late final List<Widget> _screens = [
+    HomeScreen(onNavigate: _goTo),
+    const TimelineScreen(),
+    const PlaylistsScreen(),
+    const LetterScreen(),
+    const WomenDayScreen(),
   ];
 
   static const List<NavBarItemData> _navItems = [
@@ -116,7 +118,7 @@ class _MainScreenState extends State<MainScreen> {
       bottomNavigationBar: AnimatedNavBar(
         items: _navItems,
         currentIndex: _currentIndex,
-        onTap: (index) => setState(() => _currentIndex = index),
+        onTap: _goTo,
       ),
     );
   }

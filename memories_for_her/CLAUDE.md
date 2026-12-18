@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Flutter app (`memories_for_her`) — a personal gift built as a scrapbook for someone named Danna: a home message, a photo timeline, Spotify playlist links, a letter, and an International Women's Day tribute screen. All in-app copy is in Spanish. This is a personal/sentimental project, not a product — changes should preserve the tone and content of the existing text unless the user explicitly asks to change the message itself.
+A Flutter app (`memories_for_her`, titled "Para Danna") — a personal gift built as a scrapbook for someone named Danna: a home cover page dedicated to her ("Bailarina del sur": her name, a photo, her own phrase, quick links to each section), a photo timeline, Spotify playlist links, a letter, and an International Women's Day tribute screen. All in-app copy is in Spanish. This is a personal/sentimental project, not a product — changes should preserve the tone and content of the existing text unless the user explicitly asks to change the message itself.
 
 ## Commands
 
@@ -53,7 +53,8 @@ lib/
     section_title.dart       # iOS-style large title: icon tile + title + secondary subtitle
     decorative_accent_row.dart  # hairline/heart accent row + HeartDivider
     content_card.dart        # white card, soft two-layer shadow, no border by default
-    shimmer_image.dart       # shimmer placeholder + tap-to-fullscreen photo
+    shimmer_image.dart       # shimmer placeholder + tap-to-fullscreen photo (FullScreenPhoto.open)
+    andean_pattern_divider.dart # CustomPainter row of chakana-style stepped diamonds (Andean accent)
     animated_nav_bar.dart    # AnimatedNavBar + NavBarItemData
     timeline_tile.dart       # timeline entry card (staggered entrance)
     playlist_card.dart       # playlist entry card (staggered entrance, opens Spotify)
@@ -65,7 +66,8 @@ lib/
 - Animations use the `flutter_animate` package (`.animate().fadeIn().slideY(...)` etc.) for entrance/staggered effects. The Women's Day rose/"Gracias" intro sequence in `women_day_screen.dart` is a deliberate exception — it stays a hand-rolled `AnimationController` because it drives a multi-stage sequenced overlay that doesn't map cleanly onto `flutter_animate`'s effect chaining; don't rewrite it "for consistency."
 
 Key patterns to follow when extending this app:
-- Screens are added as entries in `MainScreen._screens` in `main.dart` plus a matching `NavBarItemData` in `_navItems` and `AppTexts.nav*` label.
+- Screens are added as entries in `MainScreen._screens` in `main.dart` plus a matching `NavBarItemData` in `_navItems` and `AppTexts.nav*` label. `HomeScreen` gets `onNavigate` to switch tabs from its quick-link list — keep its tab indices in sync if you reorder screens.
+- The app title (`AppTexts.appTitle`) also lives in `web/index.html` (`<title>`, meta tags) and `web/manifest.json`; change all three together.
 - Photo assets live in `assets/images/` and must be declared under `flutter: assets:` in `pubspec.yaml` (already globbed as `assets/images/`) — adding new files to that folder doesn't require a pubspec change, but referencing them does (`Image.asset('assets/images/...')`).
 - Timeline entries are chronological `TimelineItem` objects in `AppTexts.timelineItems`; playlist entries are `PlaylistItem` objects (name, description, Spotify track URL, emoji) in `AppTexts.playlists`, opened via `url_launcher`.
 - New headers/cards should reuse `DecorativeHeader`/`SectionTitle`/`ContentCard`/`DecorativeAccentRow` from `lib/widgets/` rather than hand-rolling another gradient `Container` — that duplication is exactly what those widgets were extracted to eliminate.

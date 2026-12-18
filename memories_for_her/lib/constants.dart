@@ -15,16 +15,29 @@ class AppColors {
   static const Color skyBlue = Color(0xFFADD8E6);
   static const Color blush = Color(0xFFF4A6B8); // Rosa suave (cariño)
   static const Color rose = Color(0xFFE86A8A); // Rosa corazones
+  static const Color turquoise = Color(0xFF3FB8AF); // Turquesa (patrón andino)
 }
 
 // TEXTOS PERSONALIZABLES
 class AppTexts {
-  // Home
-  static const String welcomeTitle = "Para que nunca olvides";
-  static const String welcomeSubtitle = "lo bueno";
+  // App
+  static const String appTitle = "Para Danna";
+
+  // Home — portada para ella
+  static const String homeEyebrow = "Para ti, Danna";
+  static const String welcomeTitle = "Danna";
+  static const String welcomeSubtitle = "bailarina del sur";
+  static const String homeHeroImage = "assets/images/ene2026.jpeg";
+  static const String homeQuote = "Sopla viento y avívame";
   static const String welcomeMessage =
-      "Este es un pequeño espacio donde guardé los momentos que nos definieron. "
-      "Tómate tu tiempo, recorre cada memoria y recuerda que lo hermoso siempre permanece.";
+      "Este espacio es tuyo. Aquí guardé tus momentos, tu música y unas palabras "
+      "que quería que tuvieras siempre cerca. Que cada vez que lo abras recuerdes "
+      "lo mucho que brillas cuando bailas, y lo mucho que vales cuando no.";
+  static const String homeSectionsTitle = "Para recorrer";
+  static const String homeMomentsSubtitle = "Tus recuerdos favoritos";
+  static const String homeMusicSubtitle = "Canciones para ti";
+  static const String homeLetterSubtitle = "Unas palabras";
+  static const String homeWomenDaySubtitle = "Tu día";
 
   // Timeline - Momentos clave
   static const List<TimelineItem> timelineItems = [

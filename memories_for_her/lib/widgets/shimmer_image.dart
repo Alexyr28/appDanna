@@ -31,19 +31,7 @@ class _ShimmerImageState extends State<ShimmerImage> {
     });
   }
 
-  void _openFullScreen() {
-    Navigator.of(context).push(
-      PageRouteBuilder<void>(
-        opaque: false,
-        barrierColor: Colors.black,
-        transitionDuration: AppMotion.base,
-        reverseTransitionDuration: AppMotion.base,
-        pageBuilder: (_, __, ___) => _FullScreenPhoto(imageUrl: widget.imageUrl),
-        transitionsBuilder: (_, animation, __, child) =>
-            FadeTransition(opacity: animation, child: child),
-      ),
-    );
-  }
+  void _openFullScreen() => FullScreenPhoto.open(context, widget.imageUrl);
 
   @override
   Widget build(BuildContext context) {
@@ -98,10 +86,31 @@ class _ShimmerImageState extends State<ShimmerImage> {
   }
 }
 
-class _FullScreenPhoto extends StatelessWidget {
+/// Black full-screen photo viewer (pinch to zoom, tap or ✕ to close).
+/// Pairs with a `Hero(tag: imageUrl)` on the source widget.
+class FullScreenPhoto extends StatelessWidget {
   final String imageUrl;
+  final Object? heroTag;
 
-  const _FullScreenPhoto({required this.imageUrl});
+  const FullScreenPhoto({super.key, required this.imageUrl, this.heroTag});
+
+  /// [heroTag] defaults to [imageUrl]; pass a distinct one when the same
+  /// photo can appear in two places.
+  static Future<void> open(BuildContext context, String imageUrl,
+      {Object? heroTag}) {
+    return Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: false,
+        barrierColor: Colors.black,
+        transitionDuration: AppMotion.base,
+        reverseTransitionDuration: AppMotion.base,
+        pageBuilder: (_, __, ___) =>
+            FullScreenPhoto(imageUrl: imageUrl, heroTag: heroTag),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +122,7 @@ class _FullScreenPhoto extends StatelessWidget {
           children: [
             Center(
               child: Hero(
-                tag: imageUrl,
+                tag: heroTag ?? imageUrl,
                 child: InteractiveViewer(
                   maxScale: 4,
                   child: Image.asset(imageUrl, fit: BoxFit.contain),
