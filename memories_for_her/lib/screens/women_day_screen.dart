@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/content_card.dart';
 import '../widgets/decorative_header.dart';
 import '../widgets/section_title.dart';
+import '../widgets/shimmer_image.dart';
 
 class WomenDayScreen extends StatefulWidget {
   const WomenDayScreen({super.key});
@@ -57,23 +59,26 @@ class _WomenDayScreenState extends State<WomenDayScreen>
     return Stack(
       children: [
         SafeArea(
+          bottom: false,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final isWide = constraints.maxWidth >= 900;
 
               return SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: AppSpacing.navBarClearance),
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1100),
                     child: Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: EdgeInsets.symmetric(
+                          horizontal: AppSpacing.gutter(context)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 28),
                           const _WomenDayHeader(),
-                          const SizedBox(height: 32),
+                          const SizedBox(height: 24),
                           if (isWide)
                             Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,11 +99,10 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 _WomenDayCollage(),
-                                SizedBox(height: 24),
+                                SizedBox(height: 20),
                                 _WomenDayMessageCard(),
                               ],
                             ),
-                          const SizedBox(height: 40),
                         ],
                       ),
                     ),
@@ -118,7 +122,7 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                 : (1.0 - (_roseController.value - 0.7) / 0.25);
             return IgnorePointer(
               child: Container(
-                color: Colors.black.withOpacity(0.3 * opacity),
+                color: Colors.black.withValues(alpha: 0.3 * opacity),
                 child: Center(
                   child: Opacity(
                     opacity: opacity,
@@ -140,7 +144,7 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                                   height: 1.2,
                                   shadows: [
                                     Shadow(
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(alpha: 0.5),
                                       blurRadius: 12,
                                     ),
                                   ],
@@ -151,8 +155,8 @@ class _WomenDayScreenState extends State<WomenDayScreen>
                           const SizedBox(height: 20),
                           Text(
                             'Gracias',
-                            style: AppTheme.headingFont.copyWith(
-                              fontSize: 36,
+                            style: AppTheme.scriptFont.copyWith(
+                              fontSize: 52,
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               shadows: [
@@ -183,47 +187,45 @@ class _WomenDayHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Paleta ligeramente distinta (morado/dorado) pero compatible con tu tema azul
+    // Paleta propia (morado/dorado), intencionalmente distinta del azul
     const Color purple = Color(0xFF6A4C93);
     const Color softPink = Color(0xFFF7CAD0);
     const Color softGold = Color(0xFFF6D365);
 
     return DecorativeHeader(
-      borderRadius: 28,
-      gradientColors: const [purple, softPink],
-      borderColor: Colors.white.withOpacity(0.6),
-      shadowColor: purple.withOpacity(0.30),
+      borderRadius: 24,
+      gradientColors: const [purple, Color(0xFFB088C9), softPink],
+      shadowColor: purple.withValues(alpha: 0.25),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              Icon(Icons.celebration, color: Colors.white, size: 26),
-              SizedBox(width: 8),
-              Icon(Icons.wb_sunny, color: Colors.white70, size: 20),
-            ],
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.2),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.local_florist_rounded,
+                color: Colors.white, size: 22),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
           SectionTitle(
             title: AppTexts.womenDayTitle,
-            titleStyle: AppTheme.headingFont.copyWith(
-              fontSize: 32,
-              fontWeight: FontWeight.bold,
+            alignment: CrossAxisAlignment.center,
+            titleStyle: AppTheme.scriptFont.copyWith(
+              fontSize: 44,
               color: Colors.white,
-              height: 1.2,
             ),
             subtitleText: AppTexts.womenDaySubtitle,
-            subtitleTextColor: Colors.white70,
+            subtitleTextColor: Colors.white.withValues(alpha: 0.85),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
           Container(
-            width: 90,
-            height: 3,
+            width: 56,
+            height: 2,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [softGold, Colors.white],
-              ),
-              borderRadius: BorderRadius.circular(4),
+              gradient: const LinearGradient(colors: [softGold, Colors.white]),
+              borderRadius: BorderRadius.circular(2),
             ),
           ),
         ],
@@ -231,10 +233,12 @@ class _WomenDayHeader extends StatelessWidget {
     )
         .animate()
         .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
+        .slideY(begin: 0.03, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
   }
 }
 
+/// Illustrations in a tidy grid: 2 columns on phones (first one spans the
+/// full width as a hero), 3 on wide layouts. Each opens full-screen.
 class _WomenDayCollage extends StatelessWidget {
   const _WomenDayCollage();
 
@@ -248,58 +252,31 @@ class _WomenDayCollage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const gap = 10.0;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final maxSize = constraints.maxWidth > 600 ? 280.0 : 160.0;
+        final w = constraints.maxWidth;
+        final half = (w - gap) / 2;
         return Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          alignment: WrapAlignment.center,
-          children: _imagePaths
-              .asMap()
-              .entries
-              .map((entry) => _CollagePhoto(
-                    imagePath: entry.value,
-                    maxSize: maxSize,
-                    index: entry.key,
-                  ))
-              .toList(),
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (var i = 0; i < _imagePaths.length; i++)
+              SizedBox(
+                width: i == 0 ? w : half,
+                child: ShimmerImage(
+                  imageUrl: _imagePaths[i],
+                  borderRadius: 18,
+                  aspectRatio: 1,
+                ),
+              )
+                  .animate(delay: AppMotion.staggerStep * i)
+                  .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                  .scaleXY(begin: 0.97, end: 1, duration: AppMotion.slow, curve: AppMotion.curve),
+          ],
         );
       },
     );
-  }
-}
-
-class _CollagePhoto extends StatelessWidget {
-  final String imagePath;
-  final double maxSize;
-  final int index;
-
-  const _CollagePhoto({
-    required this.imagePath,
-    required this.maxSize,
-    required this.index,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
-      child: FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Image.asset(
-          imagePath,
-          fit: BoxFit.none,
-          errorBuilder: (context, error, stackTrace) => Icon(
-            Icons.image_not_supported,
-            color: const Color(0xFF6A4C93).withOpacity(0.5),
-            size: 48,
-          ),
-        ),
-      ),
-    )
-        .animate(delay: AppMotion.staggerStep * index)
-        .fadeIn(duration: AppMotion.base, curve: AppMotion.curve);
   }
 }
 
@@ -312,48 +289,41 @@ class _WomenDayMessageCard extends StatelessWidget {
     const Color softGold = Color(0xFFF6D365);
 
     return ContentCard(
-      borderColor: purple.withOpacity(0.25),
-      borderWidth: 1.6,
-      shadowColor: purple.withOpacity(0.20),
-      borderRadius: 26,
+      shadowColor: purple,
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              Icon(Icons.format_quote, color: Colors.black26, size: 18),
-              SizedBox(width: 6),
-              Icon(Icons.star, color: softGold, size: 18),
+            children: [
+              Icon(Icons.format_quote_rounded,
+                  color: purple.withValues(alpha: 0.35), size: 22),
+              const SizedBox(width: 6),
+              const Icon(Icons.star_rounded, color: softGold, size: 20),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           Text(
-            AppTexts.womenDayMessage,
+            AppTexts.womenDayMessage.trim(),
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 16,
-              height: 1.7,
-              color: AppColors.darkText,
-            ),
+            style: AppTheme.body.copyWith(height: 1.65),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 22),
           Align(
             alignment: Alignment.center,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
               decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [softGold, purple],
-                ),
-                borderRadius: BorderRadius.circular(20),
+                gradient: const LinearGradient(colors: [softGold, purple]),
+                borderRadius: BorderRadius.circular(999),
               ),
-              child: const Text(
+              child: Text(
                 'Feliz Día de la Mujer',
-                style: TextStyle(
+                style: AppTheme.body.copyWith(
+                  fontSize: 15,
                   color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -363,6 +333,6 @@ class _WomenDayMessageCard extends StatelessWidget {
     )
         .animate(delay: AppMotion.staggerStep * 3)
         .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
+        .slideY(begin: 0.03, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
   }
 }

@@ -2,129 +2,97 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/content_card.dart';
 import '../widgets/decorative_accent_row.dart';
-import '../widgets/decorative_header.dart';
 
 class LetterScreen extends StatelessWidget {
   const LetterScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 380;
+
     return SafeArea(
+      bottom: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            const SizedBox(height: 20),
-            DecorativeHeader(
-              child: Column(
-                children: [
-                  Icon(Icons.mail, color: AppColors.accentBlue, size: 36),
-                  const SizedBox(height: 16),
-                  Text(
-                    AppTexts.letterTitle,
-                    style: AppTheme.headingFont.copyWith(
-                      fontSize: 28,
-                      color: AppColors.accentBlue,
-                      fontWeight: FontWeight.bold,
+        padding: const EdgeInsets.only(top: 28, bottom: AppSpacing.navBarClearance),
+        child: PageColumn(
+          maxWidth: 600,
+          child: Column(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: AppColors.rose.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.mail_rounded,
+                    color: AppColors.rose, size: 24),
+              )
+                  .animate()
+                  .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
+                  .scaleXY(begin: 0.85, end: 1, duration: AppMotion.slow, curve: Curves.easeOutBack),
+              const SizedBox(height: 14),
+              Text(
+                AppTexts.letterTitle,
+                textAlign: TextAlign.center,
+                style: AppTheme.scriptFont.copyWith(
+                  fontSize: narrow ? 40 : 46,
+                  color: AppColors.darkText,
+                ),
+              )
+                  .animate(delay: AppMotion.staggerStep)
+                  .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                  .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve),
+              const SizedBox(height: 28),
+              // Hoja de papel
+              ContentCard(
+                padding: EdgeInsets.fromLTRB(
+                    narrow ? 20 : 28, 24, narrow ? 20 : 28, 28),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const HeartDivider(),
+                    const SizedBox(height: 8),
+                    Text(
+                      AppTexts.letterContent.trim(),
+                      style: AppTheme.body.copyWith(height: 1.7),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Container(
-                    width: 80,
-                    height: 3,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [AppColors.lightBlue, AppColors.accentBlue],
-                      ),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ],
-              ),
-            )
-                .animate()
-                .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-                .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve),
-            const SizedBox(height: 32),
-            ContentCard(
-              padding: const EdgeInsets.all(28),
-              borderColor: AppColors.lightBlue.withOpacity(0.3),
-              borderWidth: 2,
-              shadowColor: AppColors.accentBlue.withOpacity(0.1),
-              child: Column(
-                children: [
-                  const HeartDivider(),
-                  const SizedBox(height: 24),
-                  Text(
-                    AppTexts.letterContent,
-                    style: TextStyle(
-                      fontSize: 17,
-                      color: AppColors.darkText,
-                      height: 1.8,
-                      letterSpacing: 0.3,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const HeartDivider(),
-                ],
-              ),
-            )
-                .animate(delay: AppMotion.staggerStep * 2)
-                .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-                .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve),
-            const SizedBox(height: 32),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 20),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.lightBlue.withOpacity(0.3),
-                    AppColors.skyBlue.withOpacity(0.2),
+                    const SizedBox(height: 28),
+                    const HeartDivider(),
                   ],
                 ),
-                borderRadius: BorderRadius.circular(25),
-                border: Border.all(
-                  color: AppColors.accentBlue.withOpacity(0.4),
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.accentBlue.withOpacity(0.2),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Row(
+              )
+                  .animate(delay: AppMotion.staggerStep * 3)
+                  .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                  .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve),
+              const SizedBox(height: 28),
+              // Firma
+              Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.edit, color: AppColors.accentBlue, size: 20),
-                  const SizedBox(width: 12),
-                  Text(
-                    AppTexts.letterSignature,
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontStyle: FontStyle.italic,
-                      color: AppColors.accentBlue,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
+                  Flexible(
+                    child: Text(
+                      AppTexts.letterSignature,
+                      textAlign: TextAlign.center,
+                      style: AppTheme.scriptFont.copyWith(
+                        fontSize: 32,
+                        color: AppColors.accentBlue,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Icon(Icons.favorite, color: AppColors.accentBlue, size: 20),
+                  const SizedBox(width: 10),
+                  const Icon(Icons.favorite_rounded,
+                      color: AppColors.rose, size: 20),
                 ],
-              ),
-            )
-                .animate(delay: AppMotion.staggerStep * 4)
-                .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-                .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve),
-            const SizedBox(height: 40),
-          ],
+              )
+                  .animate(delay: AppMotion.staggerStep * 5)
+                  .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve),
+            ],
+          ),
         ),
       ),
     );

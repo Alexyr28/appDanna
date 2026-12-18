@@ -2,132 +2,144 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/content_card.dart';
 import '../widgets/decorative_accent_row.dart';
-import '../widgets/decorative_header.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            const SizedBox(height: 40),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: DecorativeHeader(
-                borderRadius: 30,
-                padding: const EdgeInsets.all(32),
-                child: Column(
-                  children: [
-                    const DecorativeAccentRow(icon: Icons.favorite),
-                    const SizedBox(height: 24),
-                    Text(
-                      AppTexts.welcomeTitle,
-                      textAlign: TextAlign.center,
-                      style: AppTheme.headingFont.copyWith(
-                        fontSize: 34,
-                        color: AppColors.accentBlue,
-                        fontWeight: FontWeight.bold,
-                        shadows: [
-                          Shadow(
-                            color: AppColors.lightBlue.withOpacity(0.5),
-                            offset: const Offset(2, 2),
-                            blurRadius: 4,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: AppColors.accentBlue.withOpacity(0.15),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: AppColors.accentBlue.withOpacity(0.3),
-                          width: 1.5,
+    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    final width = MediaQuery.sizeOf(context).width;
+    final titleSize = width < 380 ? 34.0 : 40.0;
+
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: [0, 0.55],
+          colors: [Color(0xFFFFF3F6), AppColors.cream],
+        ),
+      ),
+      child: SafeArea(
+        bottom: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: AppSpacing.navBarClearance),
+          child: PageColumn(
+            child: Column(
+              children: [
+                SizedBox(height: width < 380 ? 40 : 64),
+                // Corazón que late suavemente
+                _BeatingHeart(beat: !reduceMotion)
+                    .animate()
+                    .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                    .scaleXY(begin: 0.8, end: 1, duration: AppMotion.slow, curve: Curves.easeOutBack),
+                const SizedBox(height: 28),
+                Text(
+                  AppTexts.welcomeTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.headingFont.copyWith(
+                    fontSize: titleSize,
+                    letterSpacing: -1,
+                  ),
+                )
+                    .animate(delay: AppMotion.staggerStep)
+                    .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                    .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve),
+                const SizedBox(height: 2),
+                Text(
+                  AppTexts.welcomeSubtitle,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.scriptFont.copyWith(
+                    fontSize: titleSize + 14,
+                    color: AppColors.rose,
+                  ),
+                )
+                    .animate(delay: AppMotion.staggerStep * 3)
+                    .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                    .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve),
+                const SizedBox(height: 28),
+                const DecorativeAccentRow(icon: Icons.favorite)
+                    .animate(delay: AppMotion.staggerStep * 4)
+                    .fadeIn(duration: AppMotion.slow),
+                const SizedBox(height: 36),
+                ContentCard(
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: AppColors.accentBlue.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Icon(
+                          Icons.auto_stories_rounded,
+                          size: 22,
+                          color: AppColors.accentBlue,
                         ),
                       ),
-                      child: Text(
-                        AppTexts.welcomeSubtitle,
-                        style: AppTheme.headingFont.copyWith(
-                          fontSize: 28,
-                          color: AppColors.deepBlue,
-                          fontWeight: FontWeight.bold,
-                        ),
+                      const SizedBox(height: 18),
+                      Text(
+                        AppTexts.welcomeMessage,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.body.copyWith(height: 1.6),
                       ),
-                    ),
-                    const SizedBox(height: 24),
-                    const DecorativeAccentRow(lineWidth: 100),
-                  ],
-                ),
-              ),
-            )
-                .animate()
-                .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-                .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve),
-            const SizedBox(height: 32),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: ContentCard(
-                child: Column(
-                  children: [
-                    Icon(
-                      Icons.auto_stories,
-                      size: 40,
-                      color: AppColors.accentBlue,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      AppTexts.welcomeMessage,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 17,
-                        color: AppColors.darkText,
-                        height: 1.7,
-                        letterSpacing: 0.3,
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Container(
-                      width: 60,
-                      height: 60,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [AppColors.lightBlue, AppColors.accentBlue],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.accentBlue.withOpacity(0.4),
-                            blurRadius: 15,
-                            spreadRadius: 2,
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.favorite,
-                        color: Colors.white,
-                        size: 28,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-                .animate(delay: AppMotion.staggerStep * 2)
-                .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-                .slideY(begin: 0.06, end: 0, duration: AppMotion.base, curve: AppMotion.curve),
-            const SizedBox(height: 40),
-          ],
+                    ],
+                  ),
+                )
+                    .animate(delay: AppMotion.staggerStep * 5)
+                    .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+                    .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve),
+              ],
+            ),
+          ),
         ),
       ),
     );
+  }
+}
+
+class _BeatingHeart extends StatelessWidget {
+  final bool beat;
+
+  const _BeatingHeart({required this.beat});
+
+  @override
+  Widget build(BuildContext context) {
+    final heart = Container(
+      width: 76,
+      height: 76,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [AppColors.blush, AppColors.rose],
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.rose.withValues(alpha: 0.35),
+            blurRadius: 28,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: const Icon(Icons.favorite_rounded, color: Colors.white, size: 34),
+    );
+
+    if (!beat) return heart;
+    return heart
+        .animate(onPlay: (c) => c.repeat())
+        .scaleXY(begin: 1, end: 1.07, duration: 380.ms, curve: Curves.easeOut)
+        .then()
+        // flutter_animate compounds chained scales: this one undoes the first.
+        .scaleXY(begin: 1, end: 1 / 1.07, duration: 380.ms, curve: Curves.easeIn)
+        .then(delay: 900.ms);
   }
 }

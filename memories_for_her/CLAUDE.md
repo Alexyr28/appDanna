@@ -39,8 +39,9 @@ lib/
   main.dart              # MyApp + MainScreen shell (theme wiring, tab switching, nav bar)
   constants.dart         # AppColors, AppTexts, TimelineItem/PlaylistItem — all content & color tokens
   theme/
-    app_theme.dart       # AppTheme.light() ThemeData + AppTheme.headingFont (Pacifico base style)
+    app_theme.dart       # AppTheme.light() ThemeData + headingFont/scriptFont/body/caption styles
     app_motion.dart       # shared animation durations/curves (AppMotion.*)
+    app_spacing.dart      # AppSpacing (gutters, radii, nav-bar clearance) + PageColumn
   screens/                # one file per bottom-nav tab
     home_screen.dart
     timeline_screen.dart
@@ -48,18 +49,18 @@ lib/
     letter_screen.dart
     women_day_screen.dart
   widgets/                # shared building blocks reused across screens
-    decorative_header.dart   # gradient/border/shadow header shell
-    section_title.dart       # icon(s) + Pacifico title + chip/subtitle
-    decorative_accent_row.dart  # dot-line accent row + HeartDivider
-    content_card.dart        # white/colored card + border + shadow
-    shimmer_image.dart       # image with flutter_animate shimmer placeholder
+    decorative_header.dart   # plain large-title area; gradient banner when gradientColors given
+    section_title.dart       # iOS-style large title: icon tile + title + secondary subtitle
+    decorative_accent_row.dart  # hairline/heart accent row + HeartDivider
+    content_card.dart        # white card, soft two-layer shadow, no border by default
+    shimmer_image.dart       # shimmer placeholder + tap-to-fullscreen photo
     animated_nav_bar.dart    # AnimatedNavBar + NavBarItemData
     timeline_tile.dart       # timeline entry card (staggered entrance)
     playlist_card.dart       # playlist entry card (staggered entrance, opens Spotify)
 ```
 
 - **`lib/constants.dart`** is the single source of truth for content and color tokens: `AppColors` (the blue palette — kept as the app's dominant identity; `women_day_screen.dart` intentionally overrides it with its own purple/gold accents, don't "fix" that), `AppTexts` (every string shown in the UI), and the two data models `TimelineItem` / `PlaylistItem`. **When asked to edit any visible text, color, add a memory/timeline entry, or add a song, edit this file** — not the screen widgets.
-- **`lib/theme/app_theme.dart`** builds the real `ThemeData` (`ColorScheme` seeded from `AppColors.accentBlue`, `textTheme` via `google_fonts`). `AppTheme.headingFont` is the Pacifico base style — screens do `AppTheme.headingFont.copyWith(fontSize:, color:, ...)` rather than using a raw `fontFamily: 'Pacifico'` string literal (fonts are loaded at runtime via the `google_fonts` package, not bundled `.ttf` files or an HTML `<link>` tag — this works uniformly across web/Android/iOS/desktop).
+- **`lib/theme/app_theme.dart`** builds the real `ThemeData` (`ColorScheme` seeded from `AppColors.accentBlue`, `textTheme` via `google_fonts`). The visual style is iOS-like ("Apple, con cariño"): Inter everywhere (`AppTheme.headingFont`, `.body`, `.caption`), and `AppTheme.scriptFont` (Dancing Script) only for tender accents — "lo bueno", the letter title/signature, the Women's Day title. Screens do `AppTheme.headingFont.copyWith(...)` rather than raw `fontFamily` strings (fonts are loaded at runtime via the `google_fonts` package, not bundled `.ttf` files or an HTML `<link>` tag — this works uniformly across web/Android/iOS/desktop).
 - **`lib/theme/app_motion.dart`** holds shared animation timing (`AppMotion.fast/base/slow`, `.curve`, `.staggerStep`) — reuse these instead of introducing new magic-number durations when adding animations.
 - Animations use the `flutter_animate` package (`.animate().fadeIn().slideY(...)` etc.) for entrance/staggered effects. The Women's Day rose/"Gracias" intro sequence in `women_day_screen.dart` is a deliberate exception — it stays a hand-rolled `AnimationController` because it drives a multi-stage sequenced overlay that doesn't map cleanly onto `flutter_animate`'s effect chaining; don't rewrite it "for consistency."
 
@@ -68,4 +69,7 @@ Key patterns to follow when extending this app:
 - Photo assets live in `assets/images/` and must be declared under `flutter: assets:` in `pubspec.yaml` (already globbed as `assets/images/`) — adding new files to that folder doesn't require a pubspec change, but referencing them does (`Image.asset('assets/images/...')`).
 - Timeline entries are chronological `TimelineItem` objects in `AppTexts.timelineItems`; playlist entries are `PlaylistItem` objects (name, description, Spotify track URL, emoji) in `AppTexts.playlists`, opened via `url_launcher`.
 - New headers/cards should reuse `DecorativeHeader`/`SectionTitle`/`ContentCard`/`DecorativeAccentRow` from `lib/widgets/` rather than hand-rolling another gradient `Container` — that duplication is exactly what those widgets were extracted to eliminate.
-- `ShimmerImage` provides the loading shimmer effect used for timeline photos — reuse it for any new image display rather than a raw `Image.asset`.
+- `ShimmerImage` provides the loading shimmer, keeps the photo's natural aspect ratio, and opens it full-screen on tap — reuse it for any new image display rather than a raw `Image.asset`.
+- The `Scaffold` uses `extendBody: true` under a translucent `AnimatedNavBar`, so every scrollable screen must end with `AppSpacing.navBarClearance` of bottom padding and wrap content in `PageColumn` (responsive gutters + centered max width).
+- Colors: `AppColors.rose`/`blush` are the warm accents (hearts, music); `secondaryText`/`separator` follow iOS grays. Use `.withValues(alpha:)`, not the deprecated `.withOpacity`.
+- In `flutter_animate` chains, don't name a widget field `animate` — it shadows the `.animate()` extension.

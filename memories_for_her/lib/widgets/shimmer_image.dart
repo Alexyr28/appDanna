@@ -4,10 +4,18 @@ import '../constants.dart';
 import '../theme/app_motion.dart';
 
 /// Image with a shimmering placeholder shown while the asset frame loads.
+/// Tapping it opens the photo full-screen (pinch to zoom, tap to close).
 class ShimmerImage extends StatefulWidget {
   final String imageUrl;
+  final double borderRadius;
+  final double aspectRatio;
 
-  const ShimmerImage({super.key, required this.imageUrl});
+  const ShimmerImage({
+    super.key,
+    required this.imageUrl,
+    this.borderRadius = 14,
+    this.aspectRatio = 3 / 4,
+  });
 
   @override
   State<ShimmerImage> createState() => _ShimmerImageState();
@@ -16,66 +24,120 @@ class ShimmerImage extends StatefulWidget {
 class _ShimmerImageState extends State<ShimmerImage> {
   bool _imageLoaded = false;
 
+  void _markLoaded() {
+    if (_imageLoaded) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _imageLoaded = true);
+    });
+  }
+
+  void _openFullScreen() {
+    Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: false,
+        barrierColor: Colors.black,
+        transitionDuration: AppMotion.base,
+        reverseTransitionDuration: AppMotion.base,
+        pageBuilder: (_, __, ___) => _FullScreenPhoto(imageUrl: widget.imageUrl),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(15),
-      child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: AppColors.lightBlue.withOpacity(0.3),
-            width: 2,
-          ),
-          borderRadius: BorderRadius.circular(15),
-        ),
+    return GestureDetector(
+      onTap: _openFullScreen,
+      child: Hero(
+        tag: widget.imageUrl,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(13),
-          child: AspectRatio(
-            aspectRatio: 4 / 3,
-            child: Stack(
-              children: [
-                if (!_imageLoaded)
-                  Container(
-                    color: AppColors.lightBlue.withOpacity(0.3),
-                  )
-                      .animate(onPlay: (controller) => controller.repeat())
-                      .shimmer(
-                        duration: AppMotion.slow * 3,
-                        color: AppColors.skyBlue.withOpacity(0.6),
-                      ),
-                Image.asset(
-                  widget.imageUrl,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  frameBuilder:
-                      (context, child, frame, wasSynchronouslyLoaded) {
-                    if (wasSynchronouslyLoaded) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) setState(() => _imageLoaded = true);
-                      });
-                      return child;
-                    }
-                    if (frame != null) {
-                      WidgetsBinding.instance.addPostFrameCallback((_) {
-                        if (mounted) setState(() => _imageLoaded = true);
-                      });
-                      return child;
-                    }
-                    return const SizedBox.shrink();
-                  },
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: AppColors.lightBlue.withOpacity(0.3),
-                      child: const Center(
-                        child: Icon(Icons.broken_image,
-                            color: AppColors.accentBlue, size: 40),
-                      ),
-                    );
-                  },
+          borderRadius: BorderRadius.circular(widget.borderRadius),
+          // The photo keeps its natural proportions (portrait and landscape
+          // memories both show whole); the shimmer reserves a portrait slot
+          // only until the first frame arrives.
+          child: Image.asset(
+            widget.imageUrl,
+            width: double.infinity,
+            fit: BoxFit.cover,
+            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+              if (wasSynchronouslyLoaded || frame != null) {
+                _markLoaded();
+                return AnimatedOpacity(
+                  opacity: _imageLoaded || wasSynchronouslyLoaded ? 1 : 0,
+                  duration: AppMotion.base,
+                  child: child,
+                );
+              }
+              return AspectRatio(
+                aspectRatio: widget.aspectRatio,
+                child: Container(color: AppColors.cream)
+                    .animate(onPlay: (controller) => controller.repeat())
+                    .shimmer(
+                      duration: AppMotion.slow * 3,
+                      color: Colors.white.withValues(alpha: 0.8),
+                    ),
+              );
+            },
+            errorBuilder: (context, error, stackTrace) {
+              return AspectRatio(
+                aspectRatio: widget.aspectRatio,
+                child: Container(
+                  color: AppColors.cream,
+                  child: const Center(
+                    child: Icon(Icons.broken_image_outlined,
+                        color: AppColors.secondaryText, size: 36),
+                  ),
                 ),
-              ],
-            ),
+              );
+            },
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FullScreenPhoto extends StatelessWidget {
+  final String imageUrl;
+
+  const _FullScreenPhoto({required this.imageUrl});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: GestureDetector(
+        onTap: () => Navigator.of(context).pop(),
+        child: Stack(
+          children: [
+            Center(
+              child: Hero(
+                tag: imageUrl,
+                child: InteractiveViewer(
+                  maxScale: 4,
+                  child: Image.asset(imageUrl, fit: BoxFit.contain),
+                ),
+              ),
+            ),
+            SafeArea(
+              child: Align(
+                alignment: Alignment.topRight,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Material(
+                    color: Colors.white.withValues(alpha: 0.18),
+                    shape: const CircleBorder(),
+                    child: IconButton(
+                      tooltip: 'Cerrar',
+                      icon: const Icon(Icons.close_rounded, color: Colors.white),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../constants.dart';
 
-/// dot-line[-icon-line-dot] accent row used above/below the Home header.
+/// Hairline – heart – hairline accent row.
 class DecorativeAccentRow extends StatelessWidget {
   final IconData? icon;
   final double lineWidth;
@@ -10,28 +10,14 @@ class DecorativeAccentRow extends StatelessWidget {
   const DecorativeAccentRow({
     super.key,
     this.icon,
-    this.lineWidth = 60,
-    this.color = AppColors.accentBlue,
+    this.lineWidth = 48,
+    this.color = AppColors.rose,
   });
-
-  Widget _dot() => Container(
-        width: 6,
-        height: 6,
-        decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      );
 
   Widget _line() => Container(
         width: lineWidth,
-        height: 2,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              color.withOpacity(0.3),
-              AppColors.lightBlue,
-              color.withOpacity(0.3),
-            ],
-          ),
-        ),
+        height: 1,
+        color: AppColors.separator,
       );
 
   @override
@@ -39,42 +25,38 @@ class DecorativeAccentRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _dot(),
-        const SizedBox(width: 8),
         _line(),
         if (icon != null) ...[
-          const SizedBox(width: 8),
-          Icon(icon, color: color, size: 20),
-          const SizedBox(width: 8),
+          const SizedBox(width: 12),
+          Icon(icon, color: color, size: 16),
+          const SizedBox(width: 12),
           _line(),
         ],
-        const SizedBox(width: 8),
-        _dot(),
       ],
     );
   }
 }
 
-/// heart-line-heart-line-heart divider used at the top/bottom of the Letter.
+/// Small heart flanked by hairlines, used at the top/bottom of the Letter.
 class HeartDivider extends StatelessWidget {
   final Color color;
 
-  const HeartDivider({super.key, this.color = AppColors.accentBlue});
+  const HeartDivider({super.key, this.color = AppColors.rose});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.favorite, color: color.withOpacity(0.3), size: 16),
-        const SizedBox(width: 8),
-        Container(width: 40, height: 2, color: AppColors.lightBlue.withOpacity(0.4)),
-        const SizedBox(width: 8),
-        Icon(Icons.favorite, color: color, size: 20),
-        const SizedBox(width: 8),
-        Container(width: 40, height: 2, color: AppColors.lightBlue.withOpacity(0.4)),
-        const SizedBox(width: 8),
-        Icon(Icons.favorite, color: color.withOpacity(0.3), size: 16),
+        Expanded(child: Container(height: 1, color: AppColors.separator)),
+        const SizedBox(width: 12),
+        Icon(Icons.favorite, color: color.withValues(alpha: 0.45), size: 12),
+        const SizedBox(width: 6),
+        Icon(Icons.favorite, color: color, size: 16),
+        const SizedBox(width: 6),
+        Icon(Icons.favorite, color: color.withValues(alpha: 0.45), size: 12),
+        const SizedBox(width: 12),
+        Expanded(child: Container(height: 1, color: AppColors.separator)),
       ],
     );
   }

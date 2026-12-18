@@ -3,13 +3,18 @@ import 'package:flutter/material.dart';
 // COLORES
 class AppColors {
   static const Color cream =
-      Color(0xFFF0F4F8); // Fondo azul muy claro (casi blanco)
-  static const Color darkText = Color(0xFF1A2332); // Texto oscuro azulado
+      Color(0xFFF5F5F7); // Fondo gris claro estilo iOS
+  static const Color surface = Colors.white; // Tarjetas
+  static const Color darkText = Color(0xFF1D1D1F); // Texto principal
+  static const Color secondaryText = Color(0xFF6E6E73); // Texto secundario
+  static const Color separator = Color(0x1F3C3C43); // Líneas finas (hairline)
   static const Color accentBlue =
-      Color(0xFF2E5B9C); // Azul principal (títulos, acentos)
+      Color(0xFF2F64B5); // Azul principal (acentos)
   static const Color lightBlue = Color(0xFF7BA5D6); // Azul medio (decoraciones)
-  static const Color deepBlue = Color(0xFF1B3A5F); // Azul profundo (sombras)
+  static const Color deepBlue = Color(0xFF1B3A5F); // Azul profundo
   static const Color skyBlue = Color(0xFFADD8E6);
+  static const Color blush = Color(0xFFF4A6B8); // Rosa suave (cariño)
+  static const Color rose = Color(0xFFE86A8A); // Rosa corazones
 }
 
 // TEXTOS PERSONALIZABLES

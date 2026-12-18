@@ -59,16 +59,39 @@ class _MainScreenState extends State<MainScreen> {
   ];
 
   static const List<NavBarItemData> _navItems = [
-    NavBarItemData(icon: Icons.home_outlined, label: AppTexts.navHome),
-    NavBarItemData(icon: Icons.timeline_outlined, label: AppTexts.navTimeline),
-    NavBarItemData(icon: Icons.music_note_outlined, label: AppTexts.navPlaylists),
-    NavBarItemData(icon: Icons.mail_outline, label: AppTexts.navLetter),
-    NavBarItemData(icon: Icons.celebration, label: AppTexts.navWomenDay),
+    NavBarItemData(
+      icon: Icons.favorite_border_rounded,
+      selectedIcon: Icons.favorite_rounded,
+      label: AppTexts.navHome,
+    ),
+    NavBarItemData(
+      icon: Icons.photo_library_outlined,
+      selectedIcon: Icons.photo_library_rounded,
+      label: AppTexts.navTimeline,
+    ),
+    NavBarItemData(
+      icon: Icons.music_note_outlined,
+      selectedIcon: Icons.music_note_rounded,
+      label: AppTexts.navPlaylists,
+    ),
+    NavBarItemData(
+      icon: Icons.mail_outline_rounded,
+      selectedIcon: Icons.mail_rounded,
+      label: AppTexts.navLetter,
+    ),
+    NavBarItemData(
+      icon: Icons.local_florist_outlined,
+      selectedIcon: Icons.local_florist_rounded,
+      label: AppTexts.navWomenDay,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Content scrolls under the translucent nav bar; each screen adds
+      // AppSpacing.navBarClearance at the bottom of its scroll view.
+      extendBody: true,
       body: AnimatedSwitcher(
         duration: AppMotion.base,
         switchInCurve: AppMotion.curve,
@@ -78,7 +101,7 @@ class _MainScreenState extends State<MainScreen> {
             opacity: animation,
             child: SlideTransition(
               position: Tween<Offset>(
-                begin: const Offset(0, 0.02),
+                begin: const Offset(0, 0.015),
                 end: Offset.zero,
               ).animate(animation),
               child: child,

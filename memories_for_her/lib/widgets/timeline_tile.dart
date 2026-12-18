@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_theme.dart';
 import 'content_card.dart';
 import 'shimmer_image.dart';
 
+/// One memory on the timeline: a slim rail (dot + hairline that always
+/// matches the card's height) and a clean photo card.
 class TimelineTile extends StatelessWidget {
   final TimelineItem item;
   final int index;
@@ -21,154 +24,114 @@ class TimelineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 24, right: 24, bottom: 32),
+    return IntrinsicHeight(
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Timeline decorativa
-          Column(
-            children: [
-              Container(
-                width: 16,
-                height: 16,
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [AppColors.lightBlue, AppColors.accentBlue],
-                  ),
-                  shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 3),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.accentBlue.withOpacity(0.5),
-                      blurRadius: 8,
-                      spreadRadius: 2,
-                    ),
-                  ],
-                ),
-              ),
-              if (!isLast)
+          // Carril: punto + línea que se estira con la tarjeta
+          SizedBox(
+            width: 18,
+            child: Column(
+              children: [
+                const SizedBox(height: 22),
                 Container(
-                  width: 3,
-                  height: 240,
+                  width: 11,
+                  height: 11,
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        AppColors.accentBlue,
-                        AppColors.lightBlue,
-                        AppColors.skyBlue.withOpacity(0.3),
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(width: 20),
-          // Contenido
-          Expanded(
-            child: ContentCard(
-              borderColor: AppColors.lightBlue.withOpacity(0.3),
-              shadowColor: AppColors.accentBlue.withOpacity(0.1),
-              borderRadius: 20,
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Badge de fecha
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [AppColors.lightBlue, AppColors.accentBlue],
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.accentBlue.withOpacity(0.3),
-                          blurRadius: 4,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Text(
-                      item.date,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  // Título
-                  Row(
-                    children: [
-                      Icon(Icons.star, color: AppColors.accentBlue, size: 18),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          item.title,
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.deepBlue,
-                            height: 1.3,
-                          ),
-                        ),
+                    color: isLast ? AppColors.rose : AppColors.accentBlue,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: [
+                      BoxShadow(
+                        color: (isLast ? AppColors.rose : AppColors.accentBlue)
+                            .withValues(alpha: 0.35),
+                        blurRadius: 6,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  ShimmerImage(imageUrl: item.imageUrl),
-                  const SizedBox(height: 16),
-                  // Descripción con decoración
-                  Container(
-                    padding: const EdgeInsets.all(16),
+                ),
+                Expanded(
+                  child: Container(
+                    width: 1.5,
+                    margin: const EdgeInsets.only(top: 6),
                     decoration: BoxDecoration(
-                      color: AppColors.skyBlue.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(15),
-                      border: Border.all(
-                        color: AppColors.lightBlue.withOpacity(0.2),
-                        width: 1,
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: isLast
+                            ? [
+                                AppColors.rose.withValues(alpha: 0.4),
+                                AppColors.rose.withValues(alpha: 0),
+                              ]
+                            : [
+                                AppColors.accentBlue.withValues(alpha: 0.35),
+                                AppColors.accentBlue.withValues(alpha: 0.12),
+                              ],
                       ),
                     ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          Icons.format_quote,
-                          color: AppColors.accentBlue.withOpacity(0.5),
-                          size: 20,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            item.description,
-                            style: TextStyle(
-                              fontSize: 15,
-                              color: AppColors.darkText,
-                              height: 1.6,
-                              letterSpacing: 0.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: ContentCard(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 2, 4, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            item.date.toUpperCase(),
+                            style: AppTheme.caption.copyWith(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: 0.8,
+                              color: AppColors.accentBlue,
                             ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            item.title,
+                            style: AppTheme.headingFont.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.4,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                    ShimmerImage(imageUrl: item.imageUrl),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 12, 4, 2),
+                      child: Text(
+                        item.description,
+                        style: AppTheme.body.copyWith(
+                          fontSize: 15,
+                          height: 1.5,
+                          color: AppColors.secondaryText,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ],
       ),
     )
-        .animate(delay: AppMotion.staggerStep * index)
-        .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideX(begin: 0.08, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
+        .animate(delay: AppMotion.staggerStep * (index.clamp(0, 3)))
+        .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+        .slideY(begin: 0.04, end: 0, duration: AppMotion.slow, curve: AppMotion.curve);
   }
 }

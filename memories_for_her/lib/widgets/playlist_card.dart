@@ -1,119 +1,117 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
+import '../theme/app_theme.dart';
 import 'content_card.dart';
 
-class PlaylistCard extends StatelessWidget {
+/// Apple Music–style song row: artwork tile, title + note, play button.
+/// Presses down softly when touched and opens the track in Spotify.
+class PlaylistCard extends StatefulWidget {
   final PlaylistItem playlist;
   final int index;
 
   const PlaylistCard({super.key, required this.playlist, required this.index});
 
   @override
+  State<PlaylistCard> createState() => _PlaylistCardState();
+}
+
+class _PlaylistCardState extends State<PlaylistCard> {
+  bool _pressed = false;
+
+  Future<void> _open() async {
+    HapticFeedback.lightImpact();
+    final uri = Uri.parse(widget.playlist.spotifyUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () async {
-        final uri = Uri.parse(playlist.spotifyUrl);
-        if (await canLaunchUrl(uri)) {
-          await launchUrl(uri, mode: LaunchMode.externalApplication);
-        }
-      },
-      child: ContentCard(
-        margin: const EdgeInsets.only(bottom: 16),
-        padding: const EdgeInsets.all(20),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Colors.white,
-            AppColors.skyBlue.withOpacity(0.15),
-          ],
-        ),
-        borderColor: AppColors.lightBlue.withOpacity(0.4),
-        borderWidth: 2,
-        shadowColor: AppColors.accentBlue.withOpacity(0.15),
-        borderRadius: 20,
-        child: Row(
-          children: [
-            Container(
-              width: 70,
-              height: 70,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [AppColors.lightBlue, AppColors.accentBlue],
-                ),
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: Colors.white, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.accentBlue.withOpacity(0.4),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Center(
-                child: Text(
-                  playlist.emoji,
-                  style: const TextStyle(fontSize: 36),
-                ),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    playlist.name,
-                    style: TextStyle(
-                      fontSize: 19,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.deepBlue,
+    final playlist = widget.playlist;
+    return Semantics(
+      button: true,
+      label: '${playlist.name}. ${playlist.description}',
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
+        onTap: _open,
+        child: AnimatedScale(
+          scale: _pressed ? 0.97 : 1,
+          duration: AppMotion.fast,
+          curve: AppMotion.curve,
+          child: ContentCard(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        AppColors.accentBlue.withValues(alpha: 0.18),
+                        AppColors.blush.withValues(alpha: 0.45),
+                      ],
                     ),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    playlist.description,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: AppColors.darkText.withOpacity(0.7),
-                      height: 1.4,
-                    ),
+                  child: Center(
+                    child: Text(playlist.emoji,
+                        style: const TextStyle(fontSize: 26)),
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        playlist.name,
+                        style: AppTheme.headingFont.copyWith(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        playlist.description,
+                        style: AppTheme.caption.copyWith(fontSize: 14),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: AppColors.accentBlue.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.play_arrow_rounded,
+                    color: AppColors.accentBlue,
+                    size: 22,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.accentBlue,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.accentBlue.withOpacity(0.4),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.play_arrow,
-                color: Colors.white,
-                size: 28,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     )
-        .animate(delay: AppMotion.staggerStep * index)
+        .animate(delay: AppMotion.staggerStep * widget.index)
         .fadeIn(duration: AppMotion.base, curve: AppMotion.curve)
-        .slideY(begin: 0.08, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
+        .slideY(begin: 0.04, end: 0, duration: AppMotion.base, curve: AppMotion.curve);
   }
 }
