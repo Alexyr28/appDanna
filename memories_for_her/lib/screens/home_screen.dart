@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -6,162 +8,70 @@ import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
 import '../widgets/andean_pattern_divider.dart';
-import '../widgets/content_card.dart';
 import '../widgets/graffiti_accents.dart';
-import '../widgets/shimmer_image.dart';
+import '../widgets/paste_up_photo.dart';
 import '../widgets/tag_signature.dart';
+import '../widgets/wall_background.dart';
+import '../widgets/wall_heading.dart';
 
-/// Portada para Danna: hero con su foto bailando, su frase, un mensaje y
-/// accesos rápidos a cada sección.
+/// Portada para Danna, en el muro: su tag, su foto pegada como afiche, su
+/// frase pintada, un mensaje a mano y stickers hacia cada sección.
 class HomeScreen extends StatelessWidget {
   /// Switches the bottom-nav tab (index into MainScreen's screens).
   final ValueChanged<int>? onNavigate;
 
   const HomeScreen({super.key, this.onNavigate});
 
-  static const _heroTag = 'home-hero';
-
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final narrow = width < 380;
+    final narrow = MediaQuery.sizeOf(context).width < 380;
 
     Widget enter(Widget child, int step) => child
         .animate(delay: AppMotion.staggerStep * step)
         .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
-        .slideY(begin: 0.03, end: 0, duration: AppMotion.slow, curve: AppMotion.curve);
+        .slideY(
+            begin: 0.03,
+            end: 0,
+            duration: AppMotion.slow,
+            curve: AppMotion.curve);
 
-    return SafeArea(
-      bottom: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.only(top: 12, bottom: AppSpacing.navBarClearance),
-        child: PageColumn(
-          maxWidth: 520,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              enter(_HeroCover(narrow: narrow, heroTag: _heroTag), 0),
-              const SizedBox(height: 28),
-              enter(const AndeanPatternDivider(), 2),
-              const SizedBox(height: 22),
-              enter(const _Quote(), 3),
-              const SizedBox(height: 26),
-              enter(
-                ContentCard(
-                  padding: const EdgeInsets.fromLTRB(22, 22, 22, 24),
-                  child: Text(
-                    AppTexts.welcomeMessage,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.body.copyWith(height: 1.6),
-                  ),
-                ),
-                4,
-              ),
-              const SizedBox(height: 32),
-              enter(_SectionLinks(onNavigate: onNavigate), 5),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HeroCover extends StatelessWidget {
-  final bool narrow;
-  final Object heroTag;
-
-  const _HeroCover({required this.narrow, required this.heroTag});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Stack(
       children: [
-        // Título editorial arriba de la foto, para no tapar caras.
-        Padding(
-          padding: const EdgeInsets.only(left: 4, top: 16, bottom: 18),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.homeEyebrow.toUpperCase(),
-                style: AppTheme.caption.copyWith(
-                  color: AppColors.brightBlue,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.6,
-                  fontSize: 12,
-                ),
-              ),
-              const SizedBox(height: 10),
-              // Su tag de grafiti en lugar del nombre escrito
-              LayoutBuilder(
-                builder: (context, c) => Image.asset(
-                  TagSignature.asset,
-                  width: c.maxWidth * (narrow ? 0.7 : 0.62),
-                  semanticLabel: 'Urqu',
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                AppTexts.welcomeSubtitle,
-                style: AppTheme.scriptFont.copyWith(
-                  fontSize: narrow ? 32 : 36,
-                  color: AppColors.brightBlue,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Semantics(
-          image: true,
-          label: 'Foto de Danna bailando',
-          child: GestureDetector(
-            onTap: () => FullScreenPhoto.open(context, AppTexts.homeHeroImage,
-                heroTag: heroTag),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(28),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.deepBlue.withValues(alpha: 0.18),
-                    blurRadius: 30,
-                    offset: const Offset(0, 14),
+        const Positioned.fill(child: WallBackground()),
+        SafeArea(
+          bottom: false,
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.only(
+                top: 12, bottom: AppSpacing.navBarClearance),
+            child: PageColumn(
+              maxWidth: 520,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  enter(_Cover(narrow: narrow), 0),
+                  const SizedBox(height: 22),
+                  enter(
+                    const FractionallySizedBox(
+                      widthFactor: 0.94,
+                      child: PasteUpPhoto(
+                        image: AppTexts.homeHeroImage,
+                        heroTag: 'home-hero',
+                        rotation: -1.5 * math.pi / 180,
+                        seed: 3,
+                      ),
+                    ),
+                    1,
                   ),
+                  const SizedBox(height: 34),
+                  enter(const AndeanPatternDivider(), 2),
+                  const SizedBox(height: 26),
+                  enter(_Quote(narrow: narrow), 3),
+                  const SizedBox(height: 26),
+                  enter(_Welcome(narrow: narrow), 4),
+                  const SizedBox(height: 34),
+                  enter(_SectionStickers(onNavigate: onNavigate), 5),
+                  const TagSignature(),
                 ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(28),
-                child: AspectRatio(
-                  aspectRatio: 4 / 5,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      Hero(
-                        tag: heroTag,
-                        child: Image.asset(
-                          AppTexts.homeHeroImage,
-                          fit: BoxFit.cover,
-                          // Recorte de la foto cuadrada: cara y brazo en alto.
-                          alignment: const Alignment(0.1, -0.2),
-                        ),
-                      ),
-                      Positioned(
-                        top: 14,
-                        right: 14,
-                        child: Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.25),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.open_in_full_rounded,
-                              color: Colors.white, size: 16),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
             ),
           ),
@@ -171,23 +81,107 @@ class _HeroCover extends StatelessWidget {
   }
 }
 
+class _Cover extends StatelessWidget {
+  final bool narrow;
+
+  const _Cover({required this.narrow});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            AppTexts.homeEyebrow.toUpperCase(),
+            style: AppTheme.caption.copyWith(
+              color: AppColors.brightBlue,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.6,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 10),
+          // Su tag de grafiti en lugar del nombre escrito
+          LayoutBuilder(
+            builder: (context, c) => Image.asset(
+              TagSignature.asset,
+              width: c.maxWidth * (narrow ? 0.7 : 0.62),
+              semanticLabel: 'Urqu',
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            AppTexts.welcomeSubtitle,
+            style: AppTheme.graffitiFont.copyWith(
+              fontSize: narrow ? 24 : 28,
+              color: AppColors.brightBlue,
+            ),
+          ),
+          const SizedBox(height: 2),
+          const BrushUnderline(width: 150, thickness: 6),
+        ],
+      ),
+    );
+  }
+}
+
+/// Her phrase, sprayed on the wall.
 class _Quote extends StatelessWidget {
-  const _Quote();
+  final bool narrow;
+
+  const _Quote({required this.narrow});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        const SpraySplatter(size: 150, seed: 31),
+        Transform.rotate(
+          angle: -2 * math.pi / 180,
+          child: Column(
+            children: [
+              Text(
+                '“${AppTexts.homeQuote}”',
+                textAlign: TextAlign.center,
+                style: AppTheme.graffitiFont.copyWith(
+                  fontSize: narrow ? 26 : 30,
+                  height: 1.2,
+                ),
+              ),
+              const SizedBox(height: 6),
+              const Text('🌋', style: TextStyle(fontSize: 20)),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The welcome message, written by hand on the wall.
+class _Welcome extends StatelessWidget {
+  final bool narrow;
+
+  const _Welcome({required this.narrow});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Text(
-          '“${AppTexts.homeQuote}”',
-          textAlign: TextAlign.center,
-          style: AppTheme.scriptFont.copyWith(
-            fontSize: 32,
-            color: AppColors.darkText,
+        Transform.rotate(
+          angle: 0.6 * math.pi / 180,
+          child: Text(
+            AppTexts.welcomeMessage.trim(),
+            textAlign: TextAlign.center,
+            style: AppTheme.handFont.copyWith(fontSize: narrow ? 20 : 22),
           ),
         ),
-        const SizedBox(height: 6),
-        const Text('🌋', style: TextStyle(fontSize: 20)),
+        const SizedBox(height: 14),
+        const SprayHeart(),
       ],
     );
   }
@@ -196,121 +190,170 @@ class _Quote extends StatelessWidget {
 class _SectionLink {
   final int tabIndex;
   final IconData icon;
-  final Color color;
   final String title;
   final String subtitle;
 
-  const _SectionLink(this.tabIndex, this.icon, this.color, this.title, this.subtitle);
+  const _SectionLink(this.tabIndex, this.icon, this.title, this.subtitle);
 }
 
-/// iOS Settings–style grouped list linking to the other tabs.
-class _SectionLinks extends StatelessWidget {
+/// Stickers taped to the wall, two by two, leading to the other tabs.
+class _SectionStickers extends StatelessWidget {
   final ValueChanged<int>? onNavigate;
 
-  const _SectionLinks({this.onNavigate});
+  const _SectionStickers({this.onNavigate});
 
   static const _links = [
-    _SectionLink(1, Icons.photo_library_rounded, AppColors.accentBlue,
-        AppTexts.navTimeline, AppTexts.homeMomentsSubtitle),
-    _SectionLink(2, Icons.music_note_rounded, AppColors.brightBlue,
-        AppTexts.navPlaylists, AppTexts.homeMusicSubtitle),
-    _SectionLink(3, Icons.mail_rounded, AppColors.deepBlue,
-        AppTexts.navLetter, AppTexts.homeLetterSubtitle),
-    _SectionLink(4, Icons.local_florist_rounded, AppColors.lightBlue,
-        AppTexts.navWomenDay, AppTexts.homeWomenDaySubtitle),
+    _SectionLink(1, Icons.photo_library_rounded, AppTexts.navTimeline,
+        AppTexts.homeMomentsSubtitle),
+    _SectionLink(2, Icons.music_note_rounded, AppTexts.navPlaylists,
+        AppTexts.homeMusicSubtitle),
+    _SectionLink(3, Icons.mail_rounded, AppTexts.navLetter,
+        AppTexts.homeLetterSubtitle),
+    _SectionLink(4, Icons.local_florist_rounded, AppTexts.navWomenDay,
+        AppTexts.homeWomenDaySubtitle),
   ];
+
+  Widget _sticker(int i) => _SectionSticker(
+        link: _links[i],
+        tilt: PasteUpPhoto.tiltFor(i) * 0.8,
+        onTap: onNavigate == null
+            ? null
+            : () {
+                HapticFeedback.selectionClick();
+                onNavigate!(_links[i].tabIndex);
+              },
+      );
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 16, bottom: 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppTexts.homeSectionsTitle.toUpperCase(),
-                style: AppTheme.caption.copyWith(letterSpacing: 0.8),
-              ),
-              const SizedBox(height: 2),
-              const BrushUnderline(width: 70, thickness: 4),
-            ],
-          ),
-        ),
-        ContentCard(
-          padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              for (var i = 0; i < _links.length; i++) ...[
-                _LinkRow(
-                  link: _links[i],
-                  onTap: onNavigate == null
-                      ? null
-                      : () {
-                          HapticFeedback.selectionClick();
-                          onNavigate!(_links[i].tabIndex);
-                        },
-                ),
-                if (i < _links.length - 1)
-                  const Padding(
-                    padding: EdgeInsets.only(left: 62),
-                    child: Divider(height: 0.5, thickness: 0.5, color: AppColors.separator),
-                  ),
+        const WallHeading(title: AppTexts.homeSectionsTitle),
+        const SizedBox(height: 26),
+        for (var r = 0; r < _links.length; r += 2) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _sticker(r)),
+                const SizedBox(width: 16),
+                Expanded(child: _sticker(r + 1)),
               ],
-            ],
+            ),
           ),
-        ),
+          if (r + 2 < _links.length) const SizedBox(height: 26),
+        ],
       ],
     );
   }
 }
 
-class _LinkRow extends StatelessWidget {
+class _SectionSticker extends StatefulWidget {
   final _SectionLink link;
+  final double tilt;
   final VoidCallback? onTap;
 
-  const _LinkRow({required this.link, this.onTap});
+  const _SectionSticker({required this.link, required this.tilt, this.onTap});
+
+  @override
+  State<_SectionSticker> createState() => _SectionStickerState();
+}
+
+class _SectionStickerState extends State<_SectionSticker> {
+  bool _pressed = false;
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-        highlightColor: AppColors.cream,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: link.color,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Icon(link.icon, color: Colors.white, size: 18),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      link.title,
-                      style: AppTheme.body.copyWith(
-                          fontSize: 16, fontWeight: FontWeight.w500, height: 1.3),
+    final link = widget.link;
+    return Semantics(
+      button: true,
+      label: '${link.title}. ${link.subtitle}',
+      excludeSemantics: true,
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _pressed = true),
+        onTapUp: (_) => setState(() => _pressed = false),
+        onTapCancel: () => setState(() => _pressed = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _pressed ? 0.96 : 1,
+          duration: AppMotion.fast,
+          curve: AppMotion.curve,
+          child: Transform.rotate(
+            angle: widget.tilt,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(6),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.deepBlue.withValues(alpha: 0.14),
+                          blurRadius: 12,
+                          offset: const Offset(0, 5),
+                        ),
+                      ],
                     ),
-                    Text(link.subtitle, style: AppTheme.caption),
-                  ],
+                  ),
                 ),
-              ),
-              const Icon(Icons.chevron_right_rounded,
-                  color: Color(0xFFC7C7CC), size: 22),
-            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          alignment: Alignment.center,
+                          children: [
+                            const Positioned(
+                              left: -16,
+                              top: -16,
+                              child: SpraySplatter(size: 72, seed: 9),
+                            ),
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: const BoxDecoration(
+                                color: AppColors.deepBlue,
+                                shape: BoxShape.circle,
+                              ),
+                              child:
+                                  Icon(link.icon, color: Colors.white, size: 20),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        link.title,
+                        style: AppTheme.graffitiFont.copyWith(fontSize: 17),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        link.subtitle,
+                        style: AppTheme.handFont.copyWith(
+                          fontSize: 17,
+                          color: AppColors.secondaryText,
+                          height: 1.15,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Positioned(
+                  top: -8,
+                  left: 0,
+                  right: 0,
+                  child: Center(child: TapeStrip(angle: -0.1)),
+                ),
+              ],
+            ),
           ),
         ),
       ),
