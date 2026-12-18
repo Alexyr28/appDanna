@@ -10,11 +10,16 @@ class ShimmerImage extends StatefulWidget {
   final double borderRadius;
   final double aspectRatio;
 
+  /// Defaults to [imageUrl]; pass a distinct tag when the same photo can be
+  /// on screen twice.
+  final Object? heroTag;
+
   const ShimmerImage({
     super.key,
     required this.imageUrl,
     this.borderRadius = 14,
     this.aspectRatio = 3 / 4,
+    this.heroTag,
   });
 
   @override
@@ -31,14 +36,16 @@ class _ShimmerImageState extends State<ShimmerImage> {
     });
   }
 
-  void _openFullScreen() => FullScreenPhoto.open(context, widget.imageUrl);
+  void _openFullScreen() => FullScreenPhoto.open(
+      context, widget.imageUrl,
+      heroTag: widget.heroTag);
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: _openFullScreen,
       child: Hero(
-        tag: widget.imageUrl,
+        tag: widget.heroTag ?? widget.imageUrl,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(widget.borderRadius),
           // The photo keeps its natural proportions (portrait and landscape

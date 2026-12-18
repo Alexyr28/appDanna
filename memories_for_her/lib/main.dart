@@ -3,7 +3,7 @@ import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/letter_screen.dart';
 import 'screens/playlists_screen.dart';
-import 'screens/timeline_screen.dart';
+import 'screens/gallery_screen.dart';
 import 'screens/women_day_screen.dart';
 import 'theme/app_motion.dart';
 import 'theme/app_theme.dart';
@@ -54,7 +54,7 @@ class _MainScreenState extends State<MainScreen> {
 
   late final List<Widget> _screens = [
     HomeScreen(onNavigate: _goTo),
-    const TimelineScreen(),
+    const GalleryScreen(),
     const PlaylistsScreen(),
     const LetterScreen(),
     const WomenDayScreen(),
@@ -67,8 +67,8 @@ class _MainScreenState extends State<MainScreen> {
       label: AppTexts.navHome,
     ),
     NavBarItemData(
-      icon: Icons.photo_library_outlined,
-      selectedIcon: Icons.photo_library_rounded,
+      icon: Icons.collections_outlined,
+      selectedIcon: Icons.collections_rounded,
       label: AppTexts.navTimeline,
     ),
     NavBarItemData(

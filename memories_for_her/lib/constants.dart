@@ -35,13 +35,63 @@ class AppTexts {
       "que quería que tuvieras siempre cerca. Que cada vez que lo abras recuerdes "
       "lo mucho que brillas cuando bailas, y lo mucho que vales cuando no.";
   static const String homeSectionsTitle = "Para recorrer";
-  static const String homeMomentsSubtitle = "Tus recuerdos favoritos";
+  static const String homeMomentsSubtitle = "Tu arte, tu otra tú y el baúl";
   static const String homeMusicSubtitle = "Canciones para ti";
   static const String homeLetterSubtitle = "Unas palabras";
   static const String homeWomenDaySubtitle = "Tu día";
 
-  // Timeline - Momentos clave
-  static const List<TimelineItem> timelineItems = [
+  // Galería - un muro solo para ella
+  static const String galleryTitle = "Tu galería";
+  static const String gallerySubtitle = "Un muro solo para ti";
+  static const String artTitle = "Tu arte";
+  static const String artSubtitle = "Lo lindo que bailas";
+  static const String otherSelfTitle = "Tu otra tú";
+  static const String otherSelfSubtitle = "La de todos los días, igual de bonita";
+  static const String vaultTitle = "El baúl";
+  static const String vaultSubtitle = "Por si quieres recordarme";
+  static const String vaultHint = "Toca para abrir";
+  static const String vaultClose = "Cerrar el baúl";
+
+  static const List<GalleryPhoto> artPhotos = [
+    GalleryPhoto(
+      image: "assets/images/arte_carnaval.jpg",
+      caption: "Tu carnaval: vivirlo, bailarlo y cantarlo una vez más.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/arte_audicion.jpg",
+      caption: "Así se ve la felicidad en una audición.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/arte_un_anito.jpg",
+      caption: "Un añito más bailando con el corazón.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/arte_sur_magico.jpg",
+      caption: "Tú, el sur y tanta magia.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/arte_bambuco.jpg",
+      caption: "Brillando en el Reinado Nacional del Bambuco.",
+    ),
+  ];
+
+  static const List<GalleryPhoto> otherSelfPhotos = [
+    GalleryPhoto(
+      image: "assets/images/otra_sonrisa.jpg",
+      caption: "Tu sonrisa de todos los días.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/otra_tranquila.jpg",
+      caption: "Tú, tranquila, siendo tú.",
+    ),
+    GalleryPhoto(
+      image: "assets/images/otra_calle.jpg",
+      caption: "Tus calles, tus pausas, tu estilo.",
+    ),
+  ];
+
+  // El baúl - momentos clave (más dos que se guardan para siempre)
+  static const List<TimelineItem> vaultItems = [
     TimelineItem(
       date: "Enero 2025",
       title: "El comienzo",
@@ -100,6 +150,18 @@ class AppTexts {
       description:
           "Cuando te vi de nuevo haciendo tu arte y de lo que me enamoró de ti verte bailar y brillar",
       imageUrl: "assets/images/ene2026.jpeg",
+    ),
+    TimelineItem(
+      date: "Guardado para siempre",
+      title: "Tú y yo, en la calle",
+      description: "Un día cualquiera que se volvió de los favoritos.",
+      imageUrl: "assets/images/baul_juntos.jpg",
+    ),
+    TimelineItem(
+      date: "Guardado para siempre",
+      title: "Un beso que guardo",
+      description: "De esos que no se olvidan.",
+      imageUrl: "assets/images/baul_beso.jpg",
     ),
   ];
 
@@ -161,7 +223,7 @@ P. D.: Cada vez que escuches alguna de estas canciones, sonríe. Porque así es 
 
   // Navegación
   static const String navHome = "Inicio";
-  static const String navTimeline = "Momentos";
+  static const String navTimeline = "Galería";
   static const String navPlaylists = "Música";
   static const String navLetter = "Carta";
   static const String navWomenDay = "8 de marzo";
@@ -183,6 +245,13 @@ Feliz Día de la Mujer. Hoy y siempre, mereces todo lo bueno.
 }
 
 // MODELOS DE DATOS
+class GalleryPhoto {
+  final String image;
+  final String caption;
+
+  const GalleryPhoto({required this.image, required this.caption});
+}
+
 class TimelineItem {
   final String date;
   final String title;

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Flutter app (`memories_for_her`, titled "Para Danna") — a personal gift built as a scrapbook for someone named Danna: a home cover page dedicated to her ("Bailarina del sur": her name, a photo, her own phrase, quick links to each section), a photo timeline, Spotify playlist links, a letter, and an International Women's Day tribute screen. All in-app copy is in Spanish. This is a personal/sentimental project, not a product — changes should preserve the tone and content of the existing text unless the user explicitly asks to change the message itself.
+A Flutter app (`memories_for_her`, titled "Para Danna") — a personal gift built as a scrapbook for someone named Danna: a home cover page dedicated to her ("Bailarina del sur": her name, a photo, her own phrase, quick links to each section), her gallery (a graffiti street wall: her dance art, "tu otra tú", and a chest of shared memories), Spotify playlist links, a letter, and an International Women's Day tribute screen. All in-app copy is in Spanish. This is a personal/sentimental project, not a product — changes should preserve the tone and content of the existing text unless the user explicitly asks to change the message itself.
 
 ## Commands
 
@@ -37,14 +37,14 @@ The git repo root is the parent folder (`D:/Alexyr/appDanna`), not this Flutter 
 ```
 lib/
   main.dart              # MyApp + MainScreen shell (theme wiring, tab switching, nav bar)
-  constants.dart         # AppColors, AppTexts, TimelineItem/PlaylistItem — all content & color tokens
+  constants.dart         # AppColors, AppTexts, GalleryPhoto/TimelineItem/PlaylistItem — all content & color tokens
   theme/
     app_theme.dart       # AppTheme.light() ThemeData + headingFont/scriptFont/body/caption styles
     app_motion.dart       # shared animation durations/curves (AppMotion.*)
     app_spacing.dart      # AppSpacing (gutters, radii, nav-bar clearance) + PageColumn
   screens/                # one file per bottom-nav tab
     home_screen.dart
-    timeline_screen.dart
+    gallery_screen.dart     # wall + Tu arte / Tu otra tú / El baúl
     playlists_screen.dart
     letter_screen.dart
     women_day_screen.dart
@@ -58,11 +58,13 @@ lib/
     graffiti_accents.dart    # BrushUnderline (marker stroke) + SpraySplatter (spray dust) painters
     tag_signature.dart       # TagSignature: her graffiti tag as a small signature at the end of sections
     animated_nav_bar.dart    # AnimatedNavBar + NavBarItemData
-    timeline_tile.dart       # timeline entry card (staggered entrance)
+    wall_background.dart     # blue-grey concrete wall painter (gallery backdrop)
+    paste_up_photo.dart      # photo pasted up like a street poster: tilt, tape, spray outline + drips
+    vault_chest.dart         # "El baúl": drawn chest whose lid swings open to reveal the memories
     playlist_card.dart       # playlist entry card (staggered entrance, opens Spotify)
 ```
 
-- **`lib/constants.dart`** is the single source of truth for content and color tokens: `AppColors` (**blue only** — it's Danna's favorite color; every screen, including Women's Day, uses blues plus the iOS neutrals `cream`/`surface`/`darkText`/`secondaryText`/`separator`. Don't introduce other hues), `AppTexts` (every string shown in the UI), and the two data models `TimelineItem` / `PlaylistItem`. **When asked to edit any visible text, color, add a memory/timeline entry, or add a song, edit this file** — not the screen widgets.
+- **`lib/constants.dart`** is the single source of truth for content and color tokens: `AppColors` (**blue only** — it's Danna's favorite color; every screen, including Women's Day, uses blues plus the iOS neutrals `cream`/`surface`/`darkText`/`secondaryText`/`separator`. Don't introduce other hues), `AppTexts` (every string shown in the UI), and the data models `GalleryPhoto` / `TimelineItem` / `PlaylistItem`. **When asked to edit any visible text, color, add a memory/timeline entry, or add a song, edit this file** — not the screen widgets.
 - **`lib/theme/app_theme.dart`** builds the real `ThemeData` (`ColorScheme` seeded from `AppColors.accentBlue`, `textTheme` via `google_fonts`). The visual style is iOS-like ("Apple, con cariño"): Inter everywhere (`AppTheme.headingFont`, `.body`, `.caption`), and `AppTheme.scriptFont` (Dancing Script) only for tender accents — "lo bueno", the letter title/signature, the Women's Day title. Screens do `AppTheme.headingFont.copyWith(...)` rather than raw `fontFamily` strings (fonts are loaded at runtime via the `google_fonts` package, not bundled `.ttf` files or an HTML `<link>` tag — this works uniformly across web/Android/iOS/desktop).
 - **`lib/theme/app_motion.dart`** holds shared animation timing (`AppMotion.fast/base/slow`, `.curve`, `.staggerStep`) — reuse these instead of introducing new magic-number durations when adding animations.
 - Animations use the `flutter_animate` package (`.animate().fadeIn().slideY(...)` etc.) for entrance/staggered effects. The Women's Day rose/"Gracias" intro sequence in `women_day_screen.dart` is a deliberate exception — it stays a hand-rolled `AnimationController` because it drives a multi-stage sequenced overlay that doesn't map cleanly onto `flutter_animate`'s effect chaining; don't rewrite it "for consistency."
@@ -71,7 +73,7 @@ Key patterns to follow when extending this app:
 - Screens are added as entries in `MainScreen._screens` in `main.dart` plus a matching `NavBarItemData` in `_navItems` and `AppTexts.nav*` label. `HomeScreen` gets `onNavigate` to switch tabs from its quick-link list — keep its tab indices in sync if you reorder screens.
 - The app title (`AppTexts.appTitle`) also lives in `web/index.html` (`<title>`, meta tags) and `web/manifest.json`; change all three together.
 - Photo assets live in `assets/images/` and must be declared under `flutter: assets:` in `pubspec.yaml` (already globbed as `assets/images/`) — adding new files to that folder doesn't require a pubspec change, but referencing them does (`Image.asset('assets/images/...')`).
-- Timeline entries are chronological `TimelineItem` objects in `AppTexts.timelineItems`; playlist entries are `PlaylistItem` objects (name, description, Spotify track URL, emoji) in `AppTexts.playlists`, opened via `url_launcher`.
+- Gallery content: `AppTexts.artPhotos` (her dancing) and `AppTexts.otherSelfPhotos` are `GalleryPhoto(image, caption)`; the chest's memories are chronological `TimelineItem`s in `AppTexts.vaultItems`. Captions must not name third parties or their @handles. New photos go straight into `assets/images/` (the pubspec glob isn't recursive), EXIF-transposed and downscaled to ~1600 px long side (camera originals are 2–3 MB); the SDC camera's EXIF clock is wrong (2013), so don't trust it for dates; playlist entries are `PlaylistItem` objects (name, description, Spotify track URL, emoji) in `AppTexts.playlists`, opened via `url_launcher`.
 - New headers/cards should reuse `DecorativeHeader`/`SectionTitle`/`ContentCard`/`DecorativeAccentRow` from `lib/widgets/` rather than hand-rolling another gradient `Container` — that duplication is exactly what those widgets were extracted to eliminate.
 - `ShimmerImage` provides the loading shimmer, keeps the photo's natural aspect ratio, and opens it full-screen on tap — reuse it for any new image display rather than a raw `Image.asset`.
 - The `Scaffold` uses `extendBody: true` under a translucent `AnimatedNavBar`, so every scrollable screen must end with `AppSpacing.navBarClearance` of bottom padding and wrap content in `PageColumn` (responsive gutters + centered max width).
