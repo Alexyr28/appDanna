@@ -6,6 +6,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../constants.dart';
 import '../theme/app_motion.dart';
 import '../theme/app_theme.dart';
+import 'graffiti_accents.dart';
 import 'paste_up_photo.dart';
 import 'tag_signature.dart';
 
@@ -341,6 +342,17 @@ class _Contents extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const Padding(
+            padding: EdgeInsets.only(bottom: 34),
+            child: _IntroNote(),
+          )
+              .animate()
+              .fadeIn(duration: AppMotion.slow, curve: AppMotion.curve)
+              .slideY(
+                  begin: 0.06,
+                  end: 0,
+                  duration: AppMotion.slow,
+                  curve: AppMotion.curve),
           for (var i = 0; i < items.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 34),
@@ -379,6 +391,56 @@ class _Contents extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Opening note inside the chest: why these photos matter.
+class _IntroNote extends StatelessWidget {
+  const _IntroNote();
+
+  @override
+  Widget build(BuildContext context) {
+    return Transform.rotate(
+      angle: -1.2 * math.pi / 180,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(6),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.deepBlue.withValues(alpha: 0.12),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            Text(
+              AppTexts.vaultIntroTitle,
+              textAlign: TextAlign.center,
+              style: AppTheme.scriptFont.copyWith(
+                fontSize: 28,
+                color: AppColors.brightBlue,
+              ),
+            ),
+            const SizedBox(height: 2),
+            const BrushUnderline(width: 84, thickness: 5),
+            const SizedBox(height: 12),
+            Text(
+              AppTexts.vaultIntro,
+              textAlign: TextAlign.center,
+              style: AppTheme.body.copyWith(
+                fontSize: 15,
+                height: 1.5,
+                color: AppColors.deepBlue,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

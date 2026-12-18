@@ -91,76 +91,89 @@ class AppTexts {
   ];
 
   // El baúl - momentos clave (más dos que se guardan para siempre)
+  static const String vaultIntroTitle = "Lo que nos define";
+  static const String vaultIntro =
+      "Construí este baúl línea por línea, con mis propias manos, para guardar "
+      "lo que nunca quiero que se pierda. Estas fotos no son solo recuerdos: "
+      "son la forma en que aprendimos a querernos. Cada una es la prueba de "
+      "que lo nuestro fue real.";
+
   static const List<TimelineItem> vaultItems = [
     TimelineItem(
       date: "Enero 2025",
       title: "El comienzo",
-      description: "Nuestra primera senda juntos",
+      description:
+          "Tú con el colibrí en alto y yo con la zampoña, vestidos para la misma senda. Ahí empezó todo: bailar a tu lado fue la primera forma que encontré de quererte.",
       imageUrl: "assets/images/enero2025.jpeg",
     ),
     TimelineItem(
       date: "Febrero 2025",
       title: "Nuestra primera foto de calidad",
-      description: "La segunda vez con el vestuario juntos.",
+      description:
+          "Otra vez el mismo vestuario, la misma pintura en la cara y tu sonrisa encendiéndolo todo. Ya no era casualidad: era nuestro.",
       imageUrl: "assets/images/febrero2025.jpeg",
     ),
     TimelineItem(
       date: "Julio 2025",
       title: "El grado",
       description:
-          "Que no sea el último baile y el último logro que este presente para ti",
+          "Tú de azul, brillando más que cualquier globo, y yo a tu lado sin poder creerlo. Que no sea el último baile ni el último logro en el que esté presente para ti.",
       imageUrl: "assets/images/julio2025.jpeg",
     ),
     TimelineItem(
       date: "Agosto de 2025",
-      title: "Nuestra primera salida Juntos",
+      title: "Nuestra primera salida juntos",
       description:
-          "El dia que me quitaron la moto jaja pero el dia que me sentí más feliz",
+          "Bailando pegaditos bajo esa luz morada. Ese día me quitaron la moto, jaja, y aun así fue el día en que me sentí más feliz: contigo lo demás deja de importar.",
       imageUrl: "assets/images/agosto2025.jpeg",
     ),
     TimelineItem(
       date: "Septiembre 2025",
       title: "En tu cumpleaños",
       description:
-          "Siempre recordaré tu fecha de cumpleaños y ese día que me incluiste en tu familia",
+          "Tus brazos al cielo, el agua, el sol y tu risa. Siempre recordaré tu fecha y el día en que me hiciste parte de tu familia; no hay regalo que se le compare.",
       imageUrl: "assets/images/septiembre2025.jpeg",
     ),
     TimelineItem(
       date: "Octubre 2025",
       title: "Tu audición",
-      description: "Acompañandote en los momentos donde más feliz eres",
+      description:
+          "Entre tanta gente yo solo te veía a ti, con tu zampoña al cuello y los nervios escondidos en una sonrisa. Acompañarte donde más feliz eres es mi forma favorita de quererte.",
       imageUrl: "assets/images/octubre2025.jpeg",
     ),
     TimelineItem(
       date: "Noviembre 2025",
       title: "Como te incluía en mis locuras",
-      description: "Y como ellos quieren y te parchabas con ellos",
+      description:
+          "Mis amigos, mis noches, mis locuras… y tú en medio, como si siempre hubieras estado ahí. Querernos también fue abrirnos nuestros mundos.",
       imageUrl: "assets/images/nov2025.jpeg",
     ),
     TimelineItem(
       date: "Diciembre 2025",
       title: "Fotaza con beso incluido",
       description:
-          "No es la primera foto pero es la que mas me llena el corazón",
+          "Todo ese cielo azul, tu color, y nosotros en una esquina besándonos como si el mundo fuera solo eso. No es la primera foto, pero es la que más me llena el corazón.",
       imageUrl: "assets/images/dic2025.jpeg",
     ),
     TimelineItem(
       date: "Enero 2026",
       title: "La última foto",
       description:
-          "Cuando te vi de nuevo haciendo tu arte y de lo que me enamoró de ti verte bailar y brillar",
+          "Tú en el desfile, pintada y radiante; yo del otro lado de la valla, orgulloso de ti. Volver a verte bailar fue recordar exactamente de qué me enamoré: de verte brillar.",
       imageUrl: "assets/images/ene2026.jpeg",
     ),
     TimelineItem(
       date: "Guardado para siempre",
-      title: "Tú y yo, en la calle",
-      description: "Un día cualquiera que se volvió de los favoritos.",
+      title: "Tu cabeza en mi hombro",
+      description:
+          "Una calle cualquiera, tizas de colores en el piso y tu cabeza recostada en mí. Así se ve quererse sin posar: simple, cerca, verdadero.",
       imageUrl: "assets/images/baul_juntos.jpg",
     ),
     TimelineItem(
       date: "Guardado para siempre",
       title: "Un beso que guardo",
-      description: "De esos que no se olvidan.",
+      description:
+          "De noche, entre la gente, tu mano en mi cara y un beso en la mejilla sin aviso. De esos que no se olvidan; de esos que me recuerdan por qué todo esto valió la pena.",
       imageUrl: "assets/images/baul_beso.jpg",
     ),
   ];
